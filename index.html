@@ -1,296 +1,2302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43">
-<title>Shah Alam OS v1.1</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43" id="themeColorMeta">
+<meta name="description" content="Shah Alam OS — local-first personal command center for goals, daily tasks, projects, client CRM, learning, finance, ideas, and weekly reviews.">
+<title>Shah Alam OS v2.0</title>
 <style>
-:root{--bg:#f3f6fa;--panel:#fff;--ink:#172b3a;--muted:#657789;--line:#e3eaf0;--navy:#102a43;--teal:#087f8c;--green:#16865b;--soft:#eaf3f5;--shadow:0 8px 28px #102a4310}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-aside{background:var(--navy);color:#eaf2f8;padding:24px 16px;display:flex;flex-direction:column;gap:20px}
-.brand{font-weight:800;font-size:22px;letter-spacing:-.5px}.brand small{display:block;color:#a9c0d1;font-size:11px;letter-spacing:1.5px;margin-top:3px}
-.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c5d4df;text-align:left;padding:11px 12px;border-radius:10px}.nav button.active,.nav button:hover{background:#24465f;color:white}
-.sidefoot{margin-top:auto;color:#9db3c4;font-size:12px}
-main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.top h1{margin:0;font-size:27px}.muted{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:9px 13px;font-weight:600}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn.teal{background:var(--teal);color:white;border-color:var(--teal)}.btn.danger{color:#b42318}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.stat .num{font-size:29px;font-weight:800;margin:4px 0}.stat .label{font-size:13px;color:var(--muted)}.section{margin-top:20px}.section h2{font-size:17px;margin:0 0 12px}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.progress{height:9px;background:#e8eef2;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);border-radius:20px}
-.list{display:grid;gap:9px}.item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{margin-top:5px;accent-color:var(--green)}.item .grow{flex:1;min-width:0}.item strong{display:block}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--soft);color:#17616a;font-size:11px;font-weight:700}
-.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{max-width:240px}
-input,select,textarea{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:white;color:var(--ink);width:100%;min-width:0}textarea{min-height:95px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field.full{grid-column:1/-1}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:700}.empty{padding:25px;text-align:center;color:var(--muted)}
-dialog{border:0;border-radius:16px;padding:0;width:min(600px,calc(100% - 24px));box-shadow:0 25px 80px #0003}dialog::backdrop{background:#0b1d2c88}.modal{padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h2{margin:0;font-size:20px}.close{border:0;background:#eef2f5;border-radius:8px;padding:6px 10px}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-.notice{background:#edf6f6;border:1px solid #d2e8e8;padding:13px;border-radius:12px;font-size:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mobilebar{display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}aside{padding:12px;position:sticky;top:0;z-index:5}.brand{font-size:18px}.brand small,.sidefoot{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:8px 10px;font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:18px}.split{grid-template-columns:1fr}}
-@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.top h1{font-size:23px}.grid{gap:9px}.card{padding:13px}.formgrid,.two{grid-template-columns:1fr}.actions{width:100%}.actions .btn{flex:1}}
-
-/* v1.1 mobile-first refinements */
-html, body { width:100%; max-width:100%; overflow-x:hidden; }
-body { -webkit-text-size-adjust:100%; }
-.app { width:100%; min-width:0; grid-template-columns:250px minmax(0,1fr); }
-main, aside, section, .card, .split, .grid, .two { min-width:0; }
-button, input, select, textarea { max-width:100%; }
-.tablewrap { width:100%; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-@media (max-width:900px) {
-  .app { display:block; min-height:100dvh; }
-  aside {
-    position:relative; top:auto; width:100%; padding:12px 14px 10px;
-    gap:9px; z-index:20; overflow:hidden;
-  }
-  .brand { font-size:18px; line-height:1.2; }
-  .brand small { display:block; font-size:9px; margin-top:2px; }
-  .nav {
-    display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; overflow-y:hidden;
-    width:100%; padding:2px 0 5px; scrollbar-width:none;
-    -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
-  }
-  .nav::-webkit-scrollbar { display:none; }
-  .nav button {
-    flex:0 0 auto; white-space:nowrap; min-height:40px;
-    padding:9px 12px; font-size:13px; border-radius:9px;
-  }
-  .sidefoot { display:none; }
-  main { padding:18px 14px calc(28px + env(safe-area-inset-bottom)); max-width:none; }
-  .top { align-items:flex-start; flex-direction:row; flex-wrap:wrap; gap:10px; }
-  .top > div:first-child { min-width:0; flex:1 1 170px; }
-  .top h1 { font-size:23px; overflow-wrap:anywhere; }
-  .actions { flex:0 0 auto; }
-  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .split { grid-template-columns:minmax(0,1fr); }
-  .card { padding:14px; }
-  .table { min-width:620px; }
-  .toolbar { align-items:stretch; }
-  .toolbar input, .toolbar select { flex:1 1 150px; min-width:0; max-width:none; }
-  .formgrid { grid-template-columns:minmax(0,1fr); }
-  .field.full { grid-column:auto; }
-}
-@media (max-width:560px) {
-  aside { padding:10px 10px 8px; }
-  .brand { font-size:17px; }
-  .nav button { min-height:39px; padding:8px 10px; font-size:12px; }
-  main { padding:15px 11px calc(25px + env(safe-area-inset-bottom)); }
-  .top { margin-bottom:17px; }
-  .top h1 { font-size:21px; }
-  #today { font-size:12px; }
-  .actions { width:100%; }
-  .actions .btn { flex:1 1 auto; padding:9px 10px; }
-  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-  .stat .num { font-size:23px; }
-  .stat .label { font-size:11px; overflow-wrap:anywhere; }
-  .card { border-radius:12px; padding:12px; }
-  .section { margin-top:14px; }
-  .section h2 { font-size:16px; }
-  .item { gap:8px; flex-wrap:wrap; }
-  .item .grow { flex:1 1 100%; }
-  .item > button, .item > select { flex:0 0 auto; }
-  .toolbar { gap:7px; }
-  .toolbar .btn { flex:1 1 auto; }
-  dialog { width:calc(100% - 18px); max-height:90dvh; overflow:auto; }
-  .modal { padding:16px; }
-  .modalhead h2 { font-size:18px; }
-  .formactions { position:sticky; bottom:-16px; background:white; padding:12px 0 2px; }
-  .notice { overflow-wrap:anywhere; }
-}
-@media (max-width:360px) {
-  .grid { grid-template-columns:minmax(0,1fr); }
-  .top h1 { font-size:19px; }
+:root {
+  --bg: #f3f6fa;
+  --panel: #ffffff;
+  --panel-alt: #f8fafc;
+  --ink: #142636;
+  --muted: #5c7082;
+  --line: #dfe7ef;
+  --navy: #102a43;
+  --navy-2: #1b4d63;
+  --navy-hover: #21435d;
+  --teal: #087f8c;
+  --teal-soft: #e6f4f5;
+  --green: #147d54;
+  --green-soft: #e5f5ee;
+  --amber: #b45309;
+  --amber-soft: #fef3e2;
+  --red: #b42318;
+  --red-soft: #fdeceb;
+  --shadow: 0 6px 24px rgba(16, 42, 67, 0.06);
+  --shadow-lg: 0 22px 60px rgba(11, 29, 44, 0.22);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --sidebar-w: 260px;
+  --bottom-nav-h: 66px;
 }
 
+[data-theme="dark"] {
+  --bg: #0c1722;
+  --panel: #132230;
+  --panel-alt: #182b3c;
+  --ink: #e8f0f6;
+  --muted: #93a9bc;
+  --line: #23384a;
+  --navy: #0e1d2b;
+  --navy-2: #184355;
+  --navy-hover: #20394f;
+  --teal: #22a6b3;
+  --teal-soft: rgba(34, 166, 179, 0.16);
+  --green: #2ab57d;
+  --green-soft: rgba(42, 181, 125, 0.15);
+  --amber: #f0a43b;
+  --amber-soft: rgba(240, 164, 59, 0.16);
+  --red: #f16a60;
+  --red-soft: rgba(241, 106, 96, 0.16);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14.5px/1.52 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  min-height: 100dvh;
+  width: 100%;
+}
+
+aside.sidebar {
+  background: var(--navy);
+  color: #e8f1f8;
+  padding: 22px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  z-index: 40;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px;
+}
+.brand { font-weight: 800; font-size: 19px; letter-spacing: -0.4px; line-height: 1.15; color: #fff; }
+.brand small { display: block; color: #9db6c9; font-size: 10px; letter-spacing: 1.4px; margin-top: 4px; font-weight: 600; }
+.drawer-close {
+  display: none;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 17px;
+}
+.nav { display: grid; gap: 3px; }
+.nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: #c2d3e0;
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.14s ease, color 0.14s ease;
+  width: 100%;
+}
+.nav button .ico { width: 18px; text-align: center; font-size: 15px; flex: 0 0 auto; opacity: 0.9; }
+.nav button .lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav button .badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #e8f1f8;
+}
+.nav button:hover { background: var(--navy-hover); color: #fff; }
+.nav button.active { background: #1e4d63; color: #fff; font-weight: 600; }
+.nav button.active .badge { background: rgba(255, 255, 255, 0.24); }
+.nav-sep { height: 1px; background: rgba(255, 255, 255, 0.08); margin: 6px 8px; }
+.sidefoot {
+  margin-top: auto;
+  padding: 10px 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8fa9be;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 17, 26, 0.55);
+  z-index: 35;
+}
+.backdrop.show { display: block; }
+
+/* Main area */
+main {
+  padding: 26px 28px 40px;
+  max-width: 1380px;
+  width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.menu-btn {
+  display: none;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 19px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+.top h1 { margin: 0; font-size: 25px; letter-spacing: -0.4px; line-height: 1.2; }
+.top .muted { font-size: 13px; margin-top: 2px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  min-height: 38px;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--panel-alt); border-color: var(--muted); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn.primary:hover { background: var(--navy-2); border-color: var(--navy-2); }
+[data-theme="dark"] .btn.primary { background: var(--teal); border-color: var(--teal); color: #071923; }
+[data-theme="dark"] .btn.primary:hover { filter: brightness(1.08); }
+.btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+.btn.teal:hover { filter: brightness(1.06); }
+.btn.danger { color: var(--red); border-color: var(--line); }
+.btn.danger:hover { background: var(--red-soft); border-color: var(--red); }
+.btn.sm { min-height: 32px; padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+.btn.icon-only { width: 34px; min-height: 34px; padding: 0; }
+.btn.ghost { background: transparent; border-color: transparent; }
+.btn.ghost:hover { background: var(--panel-alt); }
+.kbd {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  margin-left: 3px;
+}
+
+/* Surfaces & Grids */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.hero {
+  background: linear-gradient(125deg, #102a43 0%, #174f63 100%);
+  color: #fff;
+  border: 0;
+  padding: 20px 22px;
+}
+.hero h2 { margin: 6px 0 4px; font-size: 22px; letter-spacing: -0.3px; }
+.hero-sub { font-size: 11.5px; letter-spacing: 0.9px; text-transform: uppercase; opacity: 0.82; font-weight: 600; }
+.hero p { margin: 0; opacity: 0.9; font-size: 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.split { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px; }
+.section { margin-top: 18px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.section h2, .card h2 { font-size: 16.5px; margin: 0; letter-spacing: -0.2px; }
+.card h3 { font-size: 16px; margin: 8px 0 6px; letter-spacing: -0.15px; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+
+.stat .label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.stat .num { font-size: 28px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.6px; }
+.stat .sub { font-size: 12px; color: var(--muted); }
+.stat.click { cursor: pointer; transition: transform 0.12s ease, border-color 0.14s ease; }
+.stat.click:hover { transform: translateY(-2px); border-color: var(--teal); }
+.stat.warn .num { color: var(--red); }
+.stat.good .num { color: var(--green); }
+
+/* Progress */
+.progress { height: 9px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width 0.25s ease; }
+.progress.warn span { background: var(--amber); }
+.progress.danger span { background: var(--red); }
+
+/* Tags & Badges */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag.green { background: var(--green-soft); color: var(--green); }
+.tag.amber { background: var(--amber-soft); color: var(--amber); }
+.tag.red { background: var(--red-soft); color: var(--red); }
+.tag.neutral { background: var(--panel-alt); color: var(--muted); border: 1px solid var(--line); }
+
+/* Chips */
+.chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+.chip:hover { border-color: var(--teal); color: var(--teal); }
+.chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+[data-theme="dark"] .chip.active { background: var(--teal); color: #071923; border-color: var(--teal); }
+.chip .cnt { opacity: 0.72; font-size: 11.5px; }
+
+/* Lists & Items */
+.list { display: grid; gap: 10px; }
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item:last-child { border-bottom: 0; padding-bottom: 0; }
+.item:first-child { padding-top: 2px; }
+.item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: var(--green);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.item .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item strong { display: block; font-size: 14.5px; line-height: 1.35; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 5px; font-size: 12px; color: var(--muted); }
+.item-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex: 0 0 auto; }
+.item.done strong { text-decoration: line-through; opacity: 0.55; }
+.item.overdue strong { color: var(--red); }
+
+/* Quick inline add bar */
+.inline-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.inline-add input { flex: 1; }
+
+/* Pages & Animations */
+.page { display: none; animation: fadeIn 0.16s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Toolbar & Inputs */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+.toolbar .grow-input { flex: 1 1 210px; max-width: 340px; }
+.toolbar select { flex: 0 1 165px; }
+.toolbar .spacer { flex: 1; }
+input, select, textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  background: var(--panel);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  transition: border-color 0.14s ease;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: none; }
+textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+.formgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field { display: grid; gap: 5px; }
+.field label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.field.full { grid-column: 1 / -1; }
+.form-error {
+  color: var(--red);
+  background: var(--red-soft);
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: none;
+}
+.form-error.show { display: block; }
+
+/* Tables */
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td {
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  vertical-align: top;
+}
+.table th { color: var(--muted); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+.table tr:last-child td { border-bottom: 0; }
+.table td select { min-width: 140px; padding: 6px 8px; min-height: 33px; font-size: 12.5px; }
+.table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cell-actions { display: flex; gap: 5px; justify-content: flex-end; }
+.crm-problem { font-size: 12px; color: var(--muted); margin-top: 3px; max-width: 280px; }
+
+/* Empty & Notice */
+.empty {
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.notice {
+  background: var(--teal-soft);
+  border: 1px solid rgba(8, 127, 140, 0.22);
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Scorecard & Rhythm */
+.scorecard-list { display: grid; gap: 8px; margin-top: 10px; }
+.score-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.score-item input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--green); flex: 0 0 auto; }
+.score-item.checked span { text-decoration: line-through; opacity: 0.6; }
+.rhythm-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 6px; }
+.rhythm-list li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+}
+.rhythm-list li b { min-width: 82px; flex: 0 0 auto; }
+.rhythm-list li.today {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  font-weight: 500;
+}
+.rhythm-list li.today b { color: var(--teal); }
+
+/* Charts */
+.chart-bars { display: grid; gap: 10px; margin-top: 12px; }
+.bar-row { display: grid; grid-template-columns: 120px 1fr 38px; gap: 10px; align-items: center; font-size: 12.5px; }
+.bar-row .lbl { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--teal); border-radius: 999px; transition: width 0.3s ease; }
+.bar-fill.green { background: var(--green); }
+.bar-row .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Card footers */
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.card-foot select { width: auto; min-width: 125px; min-height: 32px; padding: 5px 8px; font-size: 12.5px; }
+
+/* Modals */
+dialog {
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  width: min(600px, calc(100% - 24px));
+  max-height: 90dvh;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+}
+dialog::backdrop { background: rgba(7, 17, 26, 0.58); backdrop-filter: blur(2px); }
+.modal { padding: 20px 22px; }
+.modalhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.modalhead h2 { margin: 0; font-size: 19px; }
+.close {
+  border: 0;
+  background: var(--panel-alt);
+  color: var(--ink);
+  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.close:hover { background: var(--line); }
+.formactions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Quick Add Grid */
+.quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.quick-tile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel-alt);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 13px;
+  text-align: left;
+  transition: border-color 0.14s ease, transform 0.1s ease, background 0.14s ease;
+}
+.quick-tile:hover { border-color: var(--teal); background: var(--teal-soft); transform: translateY(-1px); }
+.quick-tile .qt-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex: 0 0 auto;
+}
+.quick-tile b { display: block; font-size: 14px; }
+.quick-tile small { color: var(--muted); font-size: 11.5px; }
+
+/* Toasts */
+.toast-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: grid;
+  gap: 8px;
+  max-width: min(360px, calc(100% - 36px));
+  pointer-events: none;
+}
+.toast {
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 15px;
+  border-radius: 11px;
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  pointer-events: auto;
+  animation: toastIn 0.18s ease;
+  border-left: 4px solid var(--teal);
+}
+.toast.success { border-left-color: #2ab57d; }
+.toast.error { border-left-color: #f16a60; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile Bottom Nav */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  z-index: 30;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+}
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 4px 2px;
+  position: relative;
+}
+.bottom-nav button .ico { font-size: 18px; line-height: 1; }
+.bottom-nav button.active { color: var(--teal); background: var(--teal-soft); }
+
+/* Tablet & Mobile */
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .app { display: block; }
+  aside.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(290px, 84vw);
+    transform: translateX(-104%);
+    transition: transform 0.22s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  aside.sidebar.open { transform: translateX(0); }
+  .drawer-close { display: inline-flex; align-items: center; justify-content: center; }
+  .menu-btn { display: inline-flex; }
+  .bottom-nav { display: grid; }
+  main {
+    padding: 14px 14px calc(var(--bottom-nav-h) + 26px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+  .top { margin-bottom: 16px; }
+  .top h1 { font-size: 21px; }
+  .kbd { display: none; }
+  .toast-wrap { right: 12px; left: 12px; bottom: calc(var(--bottom-nav-h) + 12px + env(safe-area-inset-bottom)); max-width: none; }
+}
+
+@media (max-width: 680px) {
+  .two, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .formgrid { grid-template-columns: minmax(0, 1fr); }
+  .field.full { grid-column: auto; }
+  .toolbar .grow-input, .toolbar select { flex: 1 1 140px; max-width: none; }
+  .toolbar .spacer { display: none; }
+  .bar-row { grid-template-columns: 95px 1fr 34px; }
+
+  /* Responsive tables -> stacked cards */
+  .tablewrap { overflow: visible; }
+  .card.table-card { padding: 10px; background: transparent; border: 0; box-shadow: none; }
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 13px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .table tr:last-child { margin-bottom: 0; }
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--line);
+    text-align: right;
+  }
+  .table td:last-child { border-bottom: 0; padding-top: 9px; justify-content: flex-end; }
+  .table td::before {
+    content: attr(data-label);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    text-align: left;
+    flex: 0 0 auto;
+  }
+  .table td.primary-cell { display: block; text-align: left; padding-bottom: 8px; }
+  .table td.primary-cell::before { display: none; }
+  .table td select { width: auto; min-width: 145px; }
+  .crm-problem { max-width: none; }
+}
+
+@media (max-width: 520px) {
+  .top { align-items: stretch; }
+  .top-left { width: 100%; }
+  .actions { width: 100%; }
+  .actions .btn { flex: 1 1 auto; }
+  .actions .btn.icon-only { flex: 0 0 40px; }
+  .grid { gap: 9px; }
+  .card { padding: 14px; border-radius: 13px; }
+  .hero { padding: 16px; }
+  .hero h2 { font-size: 19px; }
+  .stat .num { font-size: 24px; }
+  .item { flex-wrap: wrap; }
+  .item-actions { width: 100%; justify-content: flex-end; }
+  .quick-grid { grid-template-columns: minmax(0, 1fr); }
+  .modal { padding: 16px; }
+  .formactions {
+    position: sticky;
+    bottom: -1px;
+    background: var(--panel);
+    padding-bottom: 4px;
+  }
+  .inline-add { flex-direction: column; }
+}
+@media (max-width: 350px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
 <div class="app">
-<aside>
-  <div class="brand">SHAH ALAM OS<small>PERSONAL COMMAND CENTER</small></div>
-  <nav class="nav" id="nav">
-    <button data-page="masterplan">◈ <span data-en="Master Plan" data-bn="মূল পরিকল্পনা">Master Plan</span></button>
-    <button data-page="dashboard" class="active">⌂ <span data-en="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</span></button>
-    <button data-page="goals">◎ <span data-en="Goals" data-bn="লক্ষ্য">Goals</span></button>
-    <button data-page="tasks">✓ <span data-en="Daily Planner" data-bn="দৈনিক পরিকল্পনা">Daily Planner</span></button>
-    <button data-page="projects">▦ <span data-en="Projects" data-bn="প্রজেক্ট">Projects</span></button>
-    <button data-page="crm">♧ <span data-en="Client CRM" data-bn="ক্লায়েন্ট CRM">Client CRM</span></button>
-    <button data-page="learning">⌘ <span data-en="Learning" data-bn="শেখা">Learning</span></button>
-    <button data-page="finance">৳ <span data-en="Finance" data-bn="অর্থ">Finance</span></button>
-    <button data-page="ideas">✧ <span data-en="Idea Vault" data-bn="আইডিয়া ভল্ট">Idea Vault</span></button>
-    <button data-page="journal">▤ <span data-en="ChatGPT Journal" data-bn="চ্যাটজিপিটি জার্নাল">ChatGPT Journal</span></button>
-    <button data-page="reports">▥ <span data-en="Reports" data-bn="রিপোর্ট">Reports</span></button>
-    <button data-page="settings">⚙ <span data-en="Settings & Backup" data-bn="সেটিংস ও ব্যাকআপ">Settings & Backup</span></button>
-  </nav>
-  <div class="sidefoot">Local-first · Your data stays in this browser<br>v1.0 · English / বাংলা</div>
-</aside>
-<main>
-  <div class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="muted" id="today"></div></div><div class="actions"><button class="btn" id="langBtn">বাংলা</button><button class="btn primary" id="quickAdd">＋ <span data-en="Quick add" data-bn="দ্রুত যোগ">Quick add</span></button></div></div>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand-row">
+      <div class="brand">SHAH ALAM OS<small>PERSONAL COMMAND CENTER</small></div>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="nav" id="nav">
+      <button type="button" data-page="dashboard" class="active"><span class="ico">⌂</span><span class="lbl" data-i18n="nav_dashboard">Dashboard</span><span class="badge" id="badge-tasks">0</span></button>
+      <button type="button" data-page="tasks"><span class="ico">✓</span><span class="lbl" data-i18n="nav_tasks">Daily Planner</span></button>
+      <button type="button" data-page="goals"><span class="ico">◎</span><span class="lbl" data-i18n="nav_goals">Goals</span><span class="badge" id="badge-goals">0</span></button>
+      <button type="button" data-page="masterplan"><span class="ico">◈</span><span class="lbl" data-i18n="nav_masterplan">Master Plan</span></button>
+      <div class="nav-sep"></div>
+      <button type="button" data-page="projects"><span class="ico">▦</span><span class="lbl" data-i18n="nav_projects">Projects</span></button>
+      <button type="button" data-page="crm"><span class="ico">♧</span><span class="lbl" data-i18n="nav_crm">Client CRM</span><span class="badge" id="badge-crm">0</span></button>
+      <button type="button" data-page="learning"><span class="ico">⌘</span><span class="lbl" data-i18n="nav_learning">Learning</span></button>
+      <button type="button" data-page="finance"><span class="ico">৳</span><span class="lbl" data-i18n="nav_finance">Finance</span></button>
+      <button type="button" data-page="ideas"><span class="ico">✧</span><span class="lbl" data-i18n="nav_ideas">Idea Vault</span></button>
+      <button type="button" data-page="journal"><span class="ico">▤</span><span class="lbl" data-i18n="nav_journal">ChatGPT Journal</span></button>
+      <div class="nav-sep"></div>
+      <button type="button" data-page="reports"><span class="ico">▥</span><span class="lbl" data-i18n="nav_reports">Reports</span></button>
+      <button type="button" data-page="settings"><span class="ico">⚙</span><span class="lbl" data-i18n="nav_settings">Settings & Backup</span></button>
+    </nav>
+    <div class="sidefoot">Local-first · Saved in this browser<br>v2.0 · English / বাংলা</div>
+  </aside>
 
-  <section class="page" id="masterplan">
-    <div class="card" style="background:linear-gradient(120deg,#102a43,#1b5266);color:white;border:0">
-      <div style="font-size:12px;opacity:.8">SHAH ALAM · 2027–2031</div>
-      <h2 style="margin:6px 0;font-size:24px">Build expertise. Win international clients. Build businesses.</h2>
-      <p style="opacity:.9;margin:0">Your five-year direction, 2027 foundation, first 90 days, weekly operating rhythm and decision rules.</p>
-    </div>
-    <div class="section grid">
-      <div class="card"><span class="tag">2027 · FOUNDATION</span><h3>Become visible and get paid independently</h3><p>Build ShahAlamDev.com, strengthen LinkedIn, publish proof of expertise, create 3–5 independent case studies and win the first international client.</p></div>
-      <div class="card"><span class="tag">2028 · AGENCY</span><h3>Turn services into a repeatable business</h3><p>Standardize offers, build recurring client relationships, document delivery and start delegating selected work.</p></div>
-      <div class="card"><span class="tag">2029 · SYSTEMS</span><h3>Build a dependable team</h3><p>Create SOPs, quality checks, reporting and a team structure so delivery does not depend entirely on you.</p></div>
-      <div class="card"><span class="tag">2030 · EXPANSION</span><h3>Validate one additional online business</h3><p>Choose one opportunity, validate demand with real customers and only then invest in building it.</p></div>
-      <div class="card"><span class="tag">2031 · FREEDOM</span><h3>Lead a mature agency and multiple businesses</h3><p>Own profitable systems, recurring revenue and a business portfolio with less day-to-day operational dependence.</p></div>
-    </div>
-    <div class="section two">
-      <div class="card"><h2>2027 first-half milestones</h2><ol><li><b>Jan–Mar:</b> portfolio foundation, proof of work, consistent content, prospecting and first independent client target.</li><li><b>Apr–Jun:</b> improve the offer, collect testimonials/approved proof, close more qualified prospects and build a repeatable delivery process.</li><li><b>Jul–Dec:</b> strengthen recurring revenue, refine positioning and document delivery before expanding the agency.</li></ol></div>
-      <div class="card"><h2>90-day success scorecard · Jan–Mar 2027</h2><ul><li>ShahAlamDev.com launched and LinkedIn optimized.</li><li>3 strong independent portfolio case studies (target 3–5).</li><li>24 useful LinkedIn posts and 3 short educational videos.</li><li>50 relevant prospects researched.</li><li>20+ personalized outreach messages.</li><li>2+ serious sales conversations.</li><li>First independent paying client as a stretch target, not a guarantee.</li></ul></div>
-    </div>
-    <div class="section two">
-      <div class="card"><h2>Weekly operating rhythm · about 12 hours</h2><ul><li><b>Saturday:</b> technical learning and hands-on practice.</li><li><b>Sunday:</b> portfolio and case-study building.</li><li><b>Monday:</b> LinkedIn content and educational video.</li><li><b>Tuesday:</b> research 8–10 suitable prospects.</li><li><b>Wednesday:</b> personalized outreach.</li><li><b>Thursday:</b> follow-ups, review and planning.</li><li><b>Friday:</b> rest and family time.</li></ul><p class="muted">Typical 2-hour session: 20 min learning · 40 min building · 40 min client acquisition · 20 min brand/admin.</p></div>
-      <div class="card"><h2>Non-negotiable decision rules</h2><ul><li>Keep the current job while building independent income; do not resign based on hope alone.</li><li>Protect confidential Bright Extend and client information. Use independent demo projects or approved materials publicly.</li><li>Prioritize international client acquisition over starting multiple new businesses.</li><li>Keep development spending below ৳5,000/month; planned working estimate is around ৳3,500.</li><li>Use LinkedIn as the primary channel, Google Maps for prospect research and Upwork as a secondary channel.</li><li>Do not expand the agency or launch another business until the core service offer is validated.</li></ul></div>
-    </div>
-    <div class="section card"><h2>Core service offers</h2><div class="grid"><div><b>WordPress Development</b><p class="muted">Fast, conversion-focused business websites and builder/custom fixes.</p></div><div><b>Website Performance Audit</b><p class="muted">Core Web Vitals, speed bottlenecks and practical improvement roadmap.</p></div><div><b>Technical SEO Optimization</b><p class="muted">Crawlability, indexing, architecture, on-page foundations and Search Console issues.</p></div><div><b>Future agency services</b><p class="muted">Local SEO, GBP, GEO/AEO, citations, backlinks and content support—expand after validating delivery capacity.</p></div></div></div>
-    <div class="section notice"><b>Important:</b> This is your working plan, not a rigid promise. Review it every Thursday and adjust dates or targets as real progress and family/work commitments change.</div>
-  </section>
+  <main>
+    <header class="top">
+      <div class="top-left">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <div class="muted" id="today"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn icon-only" id="themeBtn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+        <button class="btn" id="langBtn" type="button">বাংলা</button>
+        <button class="btn primary" id="quickAddBtn" type="button">＋ <span data-i18n="quick_add">Quick add</span><span class="kbd">Ctrl+K</span></button>
+      </div>
+    </header>
 
-  <section class="page active" id="dashboard">
-    <div class="card" style="margin-bottom:14px;background:linear-gradient(120deg,#102a43,#1b5266);color:white;border:0">
-      <div style="font-size:12px;opacity:.8">YOUR 2027 MISSION / আপনার ২০২৭ লক্ষ্য</div><h2 style="margin:5px 0 4px;font-size:23px">Build expertise. Win clients. Own your future.</h2><div style="opacity:.85">দক্ষতা তৈরি করুন · ক্লায়েন্ট অর্জন করুন · নিজের ভবিষ্যৎ গড়ুন</div>
-    </div>
-    <div class="grid" id="stats"></div>
-    <div class="split section">
-      <div class="card"><h2 data-en="Today's priorities" data-bn="আজকের অগ্রাধিকার">Today's priorities</h2><div id="todayTasks" class="list"></div><button class="btn" style="margin-top:10px" onclick="openForm('tasks')">＋ Add task</button></div>
-      <div class="card"><h2 data-en="90-day mission" data-bn="৯০ দিনের লক্ষ্য">90-day mission</h2><div id="mission"></div></div>
-    </div>
-    <div class="section card"><h2 data-en="Active projects" data-bn="চলমান প্রজেক্ট">Active projects</h2><div id="dashProjects" class="list"></div></div>
-    <div class="section notice">Tip: Use <b>ChatGPT Journal</b> after a discussion. Paste the useful summary, decisions and action items, then convert them into tasks or goals. শাহ আলম OS নিজে থেকে ChatGPT-এর সব কথোপকথন পড়তে পারে না—আপনাকে প্রাসঙ্গিক সারাংশ যোগ করতে হবে।</div>
-  </section>
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="card hero" style="margin-bottom:14px">
+        <div class="hero-sub">YOUR 2027 MISSION / আপনার ২০২৭ লক্ষ্য</div>
+        <h2>Build expertise. Win clients. Own your future.</h2>
+        <p>দক্ষতা তৈরি করুন · ক্লায়েন্ট অর্জন করুন · নিজের ভবিষ্যৎ গড়ুন</p>
+      </div>
 
-  <section class="page" id="goals"><div class="toolbar"><select id="goalFilter"><option value="">All horizons</option><option>5-Year</option><option>Yearly</option><option>6-Month</option><option>90-Day</option></select><button class="btn primary" onclick="openForm('goals')">＋ Add goal</button></div><div id="goalsList" class="list"></div></section>
-  <section class="page" id="tasks"><div class="toolbar"><select id="taskFilter"><option value="">All tasks</option><option>Today</option><option>Upcoming</option><option>Done</option></select><button class="btn primary" onclick="openForm('tasks')">＋ Add task</button></div><div id="tasksList" class="list"></div></section>
-  <section class="page" id="projects"><div class="toolbar"><button class="btn primary" onclick="openForm('projects')">＋ Add project</button></div><div id="projectsList" class="grid"></div></section>
-  <section class="page" id="crm"><div class="toolbar"><input id="crmSearch" placeholder="Search business / contact"><button class="btn primary" onclick="openForm('crm')">＋ Add prospect</button></div><div class="card tablewrap"><table class="table"><thead><tr><th>Business</th><th>Contact</th><th>Website</th><th>Status</th><th>Follow-up</th><th></th></tr></thead><tbody id="crmRows"></tbody></table></div></section>
-  <section class="page" id="learning"><div class="toolbar"><button class="btn primary" onclick="openForm('learning')">＋ Add learning item</button></div><div id="learningList" class="list"></div></section>
-  <section class="page" id="finance"><div class="grid" id="financeStats"></div><div class="toolbar section"><button class="btn primary" onclick="openForm('finance')">＋ Add transaction</button></div><div class="card tablewrap"><table class="table"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th>Amount (BDT)</th><th></th></tr></thead><tbody id="financeRows"></tbody></table></div></section>
-  <section class="page" id="ideas"><div class="toolbar"><button class="btn primary" onclick="openForm('ideas')">＋ Capture idea</button></div><div id="ideasList" class="grid"></div></section>
-  <section class="page" id="journal"><div class="notice" style="margin-bottom:14px"><b>Discussion → Decisions → Actions</b><br>Paste a ChatGPT conversation summary or your own notes. This app does not automatically access ChatGPT history. Review imported content before saving.</div><div class="toolbar"><button class="btn primary" onclick="openForm('journal')">＋ Save discussion</button></div><div id="journalList" class="list"></div></section>
-  <section class="page" id="reports"><div class="grid" id="reportStats"></div><div class="section card"><h2>Weekly review</h2><div class="field"><label>What went well?</label><textarea id="reviewWin" placeholder="Achievements this week..."></textarea></div><div class="field" style="margin-top:10px"><label>What needs improvement?</label><textarea id="reviewImprove" placeholder="Challenges and lessons..."></textarea></div><div class="field" style="margin-top:10px"><label>Next week's top priority</label><input id="reviewNext" placeholder="One important outcome"></div><button class="btn primary" style="margin-top:12px" onclick="saveReview()">Save weekly review</button><div id="reviews" class="list" style="margin-top:14px"></div></div><div class="section card"><h2>Generate summary</h2><p class="muted">Create a copyable overview of your goals, tasks, projects and client pipeline.</p><button class="btn teal" onclick="copyReport()">Copy progress report</button></div></section>
-  <section class="page" id="settings"><div class="two"><div class="card"><h2>Backup your data</h2><p class="muted">Export all your records to a JSON file. Keep a backup somewhere safe.</p><button class="btn primary" onclick="exportData()">Download backup (.json)</button><div style="margin-top:14px"><label class="field"><span>Restore from backup</span><input type="file" id="importFile" accept=".json,application/json"></label></div></div><div class="card"><h2>Local data</h2><p class="muted">Data is saved in this browser on this device using local storage.</p><div id="storageInfo"></div><button class="btn danger" style="margin-top:12px" onclick="clearData()">Delete all local data</button></div></div><div class="section card"><h2>How to use on Windows + Android</h2><ol><li>Open this app in your browser on each device.</li><li>Use Export backup on the first device.</li><li>Transfer the JSON file to the other device.</li><li>Use Restore backup there.</li><li>Repeat exports regularly to keep your devices in sync.</li></ol><p class="muted">Local storage does not automatically sync between devices. A future cloud-sync version would require a hosted database and account security.</p></div></section>
-</main>
+      <div class="grid" id="stats"></div>
+
+      <div class="split section">
+        <div class="card">
+          <div class="section-head">
+            <h2 data-i18n="todays_priorities">Today's priorities</h2>
+            <button class="btn sm" type="button" onclick="go('tasks')" data-i18n="view_all">View all</button>
+          </div>
+          <div id="todayTasks" class="list"></div>
+          <form class="inline-add" id="dashQuickTaskForm">
+            <input id="dashQuickTaskInput" type="text" placeholder="Add a priority for today..." autocomplete="off">
+            <button class="btn primary" type="submit" data-i18n="add">Add</button>
+          </form>
+        </div>
+
+        <div class="list">
+          <div class="card">
+            <div class="section-head"><h2 data-i18n="mission_90">90-day mission</h2><span class="tag" id="scoreBadge">0/7</span></div>
+            <div id="mission"></div>
+          </div>
+          <div class="card">
+            <div class="section-head"><h2 data-i18n="todays_rhythm">Today's focus rhythm</h2><button class="btn sm ghost" type="button" onclick="go('masterplan')">Plan →</button></div>
+            <div id="todayRhythm"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two section">
+        <div class="card">
+          <div class="section-head">
+            <h2 data-i18n="active_projects">Active projects</h2>
+            <button class="btn sm" type="button" onclick="go('projects')" data-i18n="manage">Manage</button>
+          </div>
+          <div id="dashProjects" class="list"></div>
+        </div>
+        <div class="card">
+          <div class="section-head">
+            <h2 data-i18n="monthly_budget">Monthly dev budget</h2>
+            <button class="btn sm" type="button" onclick="go('finance')" data-i18n="open_finance">Finance</button>
+          </div>
+          <div id="dashBudget"></div>
+        </div>
+      </div>
+
+      <div class="section notice">
+        <b>Tip:</b> Press <kbd style="padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:11px">Ctrl+K</kbd> anytime to quick-add a task, goal, prospect, or note. Use <b>ChatGPT Journal</b> to save summaries and convert action items straight into tasks.
+      </div>
+    </section>
+
+    <!-- MASTER PLAN -->
+    <section class="page" id="masterplan">
+      <div class="card hero">
+        <div class="hero-sub">SHAH ALAM · 2027–2031</div>
+        <h2>Build expertise. Win international clients. Build businesses.</h2>
+        <p>Your five-year direction, 2027 foundation, interactive 90-day scorecard, weekly operating rhythm, and decision rules.</p>
+      </div>
+      <div class="section grid-3">
+        <div class="card"><span class="tag">2027 · FOUNDATION</span><h3>Become visible & paid independently</h3><p class="muted">Build ShahAlamDev.com, strengthen LinkedIn, publish proof of expertise, create 3–5 independent case studies and win the first international client.</p></div>
+        <div class="card"><span class="tag">2028 · AGENCY</span><h3>Turn services into a repeatable business</h3><p class="muted">Standardize offers, build recurring client relationships, document delivery and start delegating selected work.</p></div>
+        <div class="card"><span class="tag">2029 · SYSTEMS</span><h3>Build a dependable team</h3><p class="muted">Create SOPs, quality checks, reporting and a team structure so delivery does not depend entirely on you.</p></div>
+        <div class="card"><span class="tag">2030 · EXPANSION</span><h3>Validate one additional online business</h3><p class="muted">Choose one opportunity, validate demand with real customers and only then invest in building it.</p></div>
+        <div class="card"><span class="tag">2031 · FREEDOM</span><h3>Lead a mature agency & businesses</h3><p class="muted">Own profitable systems, recurring revenue and a business portfolio with less day-to-day operational dependence.</p></div>
+        <div class="card"><span class="tag green">2027 H1 MILESTONES</span><h3>Focused execution phases</h3><p class="muted small"><b>Jan–Mar:</b> portfolio, proof, content, prospecting.<br><b>Apr–Jun:</b> refine offer, testimonials, repeatable delivery.<br><b>Jul–Dec:</b> recurring revenue & documentation.</p></div>
+      </div>
+
+      <div class="section two">
+        <div class="card">
+          <div class="section-head">
+            <h2>90-day success scorecard · Jan–Mar 2027</h2>
+            <span class="tag green" id="scorecardPct">0%</span>
+          </div>
+          <div class="progress"><span id="scorecardBar" style="width:0%"></span></div>
+          <div class="scorecard-list" id="scorecardList"></div>
+        </div>
+        <div class="card">
+          <h2>Weekly operating rhythm · ~12 hours</h2>
+          <ul class="rhythm-list" id="rhythmList"></ul>
+          <p class="muted small" style="margin:0">Typical 2-hour session: 20m learning · 40m building · 40m client acquisition · 20m brand/admin.</p>
+        </div>
+      </div>
+
+      <div class="section two">
+        <div class="card">
+          <h2>Non-negotiable decision rules</h2>
+          <ul style="padding-left:18px;margin:10px 0 0;display:grid;gap:6px" class="muted">
+            <li>Keep the current job while building independent income; do not resign based on hope alone.</li>
+            <li>Protect confidential Bright Extend and client information. Use independent demo projects publicly.</li>
+            <li>Prioritize international client acquisition over starting multiple new businesses.</li>
+            <li>Keep development spending below ৳5,000/month (working estimate: ~৳3,500).</li>
+            <li>Use LinkedIn as primary channel, Google Maps for research, Upwork as secondary.</li>
+            <li>Validate the core service offer before expanding the agency or launching another business.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Core service offers</h2>
+          <div class="list" style="margin-top:8px">
+            <div class="item"><div class="grow"><strong>WordPress Development</strong><span class="muted small">Fast, conversion-focused business websites and builder/custom fixes.</span></div></div>
+            <div class="item"><div class="grow"><strong>Website Performance Audit</strong><span class="muted small">Core Web Vitals, speed bottlenecks and practical improvement roadmap.</span></div></div>
+            <div class="item"><div class="grow"><strong>Technical SEO Optimization</strong><span class="muted small">Crawlability, indexing, architecture, on-page foundations and Search Console fixes.</span></div></div>
+            <div class="item"><div class="grow"><strong>Future Agency Services</strong><span class="muted small">Local SEO, GBP, GEO/AEO, citations, backlinks and content support.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOALS -->
+    <section class="page" id="goals">
+      <div class="toolbar">
+        <input class="grow-input" id="goalSearch" type="search" placeholder="Search goals...">
+        <select id="goalFilter">
+          <option value="">All horizons</option>
+          <option>5-Year</option><option>Yearly</option><option>6-Month</option><option>90-Day</option>
+        </select>
+        <select id="goalStatusFilter">
+          <option value="">All statuses</option>
+          <option>Planned</option><option>In progress</option><option>Completed</option><option>Paused</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" onclick="openForm('goals')">＋ <span data-i18n="add_goal">Add goal</span></button>
+      </div>
+      <div id="goalsSummary" class="chips"></div>
+      <div id="goalsList" class="list"></div>
+    </section>
+
+    <!-- DAILY PLANNER / TASKS -->
+    <section class="page" id="tasks">
+      <div class="card" style="margin-bottom:14px">
+        <form class="inline-add" id="taskQuickForm" style="margin-top:0">
+          <input id="taskQuickInput" type="text" placeholder="Quick add task (due today)..." autocomplete="off">
+          <select id="taskQuickPriority" style="width:auto;min-width:110px">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button class="btn primary" type="submit">＋ Add</button>
+        </form>
+      </div>
+      <div class="toolbar">
+        <input class="grow-input" id="taskSearch" type="search" placeholder="Search tasks...">
+        <select id="taskFilter">
+          <option value="">All tasks</option>
+          <option value="Today">Due Today</option>
+          <option value="Overdue">Overdue</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="High">High Priority</option>
+          <option value="Done">Completed</option>
+        </select>
+        <select id="taskCatFilter"><option value="">All categories</option></select>
+        <span class="spacer"></span>
+        <button class="btn" type="button" onclick="clearCompletedTasks()">Clear done</button>
+        <button class="btn primary" type="button" onclick="openForm('tasks')">＋ Detailed task</button>
+      </div>
+      <div id="tasksSummary" class="chips"></div>
+      <div class="card"><div id="tasksList" class="list"></div></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="page" id="projects">
+      <div class="toolbar">
+        <select id="projectStatusFilter">
+          <option value="">All statuses</option>
+          <option>Planning</option><option>Active</option><option>On hold</option><option>Completed</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" onclick="openForm('projects')">＋ <span data-i18n="add_project">Add project</span></button>
+      </div>
+      <div id="projectsList" class="grid-3"></div>
+    </section>
+
+    <!-- CRM -->
+    <section class="page" id="crm">
+      <div id="crmChips" class="chips"></div>
+      <div class="toolbar">
+        <input class="grow-input" id="crmSearch" type="search" placeholder="Search business, contact, website...">
+        <select id="crmStatusFilter">
+          <option value="">All stages</option>
+          <option>Researching</option><option>Qualified</option><option>Contacted</option><option>Replied</option><option>Meeting scheduled</option><option>Proposal sent</option><option>Won</option><option>Lost</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn" type="button" onclick="exportCSV('crm')">Export CSV</button>
+        <button class="btn primary" type="button" onclick="openForm('crm')">＋ <span data-i18n="add_prospect">Add prospect</span></button>
+      </div>
+      <div class="card table-card tablewrap">
+        <table class="table">
+          <thead>
+            <tr><th>Business & Opportunity</th><th>Contact</th><th>Website</th><th>Stage</th><th>Follow-up</th><th style="text-align:right">Actions</th></tr>
+          </thead>
+          <tbody id="crmRows"></tbody>
+        </table>
+        <div id="crmEmpty" class="empty" style="display:none">No prospects match your filter. Add a business from LinkedIn or Google Maps.</div>
+      </div>
+    </section>
+
+    <!-- LEARNING -->
+    <section class="page" id="learning">
+      <div class="toolbar">
+        <input class="grow-input" id="learningSearch" type="search" placeholder="Search skills or resources...">
+        <select id="learningFilter">
+          <option value="">All statuses</option>
+          <option>Planned</option><option>Learning</option><option>Practicing</option><option>Completed</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" onclick="openForm('learning')">＋ Add learning item</button>
+      </div>
+      <div class="card"><div id="learningList" class="list"></div></div>
+    </section>
+
+    <!-- FINANCE -->
+    <section class="page" id="finance">
+      <div class="grid" id="financeStats"></div>
+      <div class="card section" id="budgetCard"></div>
+      <div class="toolbar section">
+        <select id="financeMonthFilter"><option value="">All months</option></select>
+        <select id="financeTypeFilter">
+          <option value="">All types</option>
+          <option>Income</option><option>Expense</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn" type="button" onclick="exportCSV('finance')">Export CSV</button>
+        <button class="btn primary" type="button" onclick="openForm('finance')">＋ Add transaction</button>
+      </div>
+      <div class="card table-card tablewrap">
+        <table class="table">
+          <thead>
+            <tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th class="num">Amount (BDT)</th><th style="text-align:right">Actions</th></tr>
+          </thead>
+          <tbody id="financeRows"></tbody>
+        </table>
+        <div id="financeEmpty" class="empty" style="display:none">No transactions yet. Track income and your monthly development budget here.</div>
+      </div>
+    </section>
+
+    <!-- IDEAS -->
+    <section class="page" id="ideas">
+      <div class="toolbar">
+        <input class="grow-input" id="ideaSearch" type="search" placeholder="Search ideas...">
+        <select id="ideaCatFilter">
+          <option value="">All categories</option>
+          <option>Business</option><option>Product</option><option>Content</option><option>Technology</option><option>Personal</option>
+        </select>
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" onclick="openForm('ideas')">＋ Capture idea</button>
+      </div>
+      <div id="ideasList" class="grid-3"></div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="page" id="journal">
+      <div class="notice" style="margin-bottom:14px">
+        <b>Discussion → Decisions → Actions</b><br>
+        Paste a ChatGPT conversation summary or your own notes. This app runs locally and does not automatically access ChatGPT history.
+      </div>
+      <div class="toolbar">
+        <input class="grow-input" id="journalSearch" type="search" placeholder="Search discussions...">
+        <span class="spacer"></span>
+        <button class="btn primary" type="button" onclick="openForm('journal')">＋ Save discussion</button>
+      </div>
+      <div id="journalList" class="list"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="reports">
+      <div class="grid" id="reportStats"></div>
+      <div class="two section">
+        <div class="card">
+          <h2>Tasks by category</h2>
+          <div id="catChart" class="chart-bars"></div>
+        </div>
+        <div class="card">
+          <h2>Client pipeline funnel</h2>
+          <div id="crmChart" class="chart-bars"></div>
+        </div>
+      </div>
+      <div class="section card">
+        <h2>Weekly review</h2>
+        <div class="field" style="margin-top:10px"><label for="reviewWin">What went well?</label><textarea id="reviewWin" placeholder="Achievements this week..."></textarea></div>
+        <div class="field" style="margin-top:10px"><label for="reviewImprove">What needs improvement?</label><textarea id="reviewImprove" placeholder="Challenges and lessons..."></textarea></div>
+        <div class="field" style="margin-top:10px"><label for="reviewNext">Next week's top priority</label><input id="reviewNext" placeholder="One important outcome"></div>
+        <button class="btn primary" style="margin-top:12px" type="button" onclick="saveReview()">Save weekly review</button>
+        <div id="reviews" class="list" style="margin-top:14px"></div>
+      </div>
+      <div class="section card">
+        <h2>Export summary report</h2>
+        <p class="muted small" style="margin-top:4px">Create a clean text summary of your goals, tasks, projects, finance, and client pipeline.</p>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn teal" type="button" onclick="copyReport()">Copy progress report</button>
+          <button class="btn" type="button" onclick="downloadReport()">Download .txt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="settings">
+      <div class="two">
+        <div class="card">
+          <h2>Backup & restore</h2>
+          <p class="muted small">Export all records to a JSON file. Restore safely merges missing collections.</p>
+          <div class="actions" style="margin-top:10px">
+            <button class="btn primary" type="button" onclick="exportData()">Download backup (.json)</button>
+            <button class="btn" type="button" onclick="restoreDefaultPlan()">Restore 2027 plan items</button>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <label for="importFile">Restore from backup (.json)</label>
+            <input type="file" id="importFile" accept=".json,application/json">
+          </div>
+        </div>
+        <div class="card">
+          <h2>Local storage & preferences</h2>
+          <p class="muted small">All data stays private inside this browser on this device.</p>
+          <div id="storageInfo" class="notice" style="margin:12px 0"></div>
+          <div class="actions">
+            <button class="btn" type="button" onclick="toggleTheme()">Switch theme</button>
+            <button class="btn danger" type="button" onclick="clearData()">Delete all local data</button>
+          </div>
+        </div>
+      </div>
+      <div class="section card">
+        <h2>How to sync between Windows & Android</h2>
+        <ol class="muted" style="padding-left:20px;display:grid;gap:5px;margin-bottom:0">
+          <li>Open this app in your browser on each device.</li>
+          <li>Click <b>Download backup (.json)</b> on the first device.</li>
+          <li>Send the JSON file to your second device (Drive, Telegram, etc.).</li>
+          <li>Use <b>Restore from backup</b> on the second device.</li>
+          <li>Tip: On Android Chrome, tap <b>⋮ → Add to Home screen</b> for an app-like experience.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
 </div>
-<dialog id="modal"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add item</h2><button class="close" onclick="modal.close()">✕</button></div><form id="entryForm"><div id="formFields" class="formgrid"></div><div class="formactions"><button type="button" class="btn" onclick="modal.close()">Cancel</button><button class="btn primary" type="submit">Save</button></div></form></div></dialog>
-<script>
-const KEY='shahalam_os_v1';
-const seed={
-goals:[],tasks:[],projects:[],crm:[],learning:[],finance:[],ideas:[],journal:[],reviews:[]
-};
-function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)}
-let data=load(),lang='en',current='dashboard',editing=null;
 
-// Seed the agreed strategy into existing installs without overwriting personal records.
-function addAgreedPlan(){
-  const add=(bucket,items,keyFields)=>items.forEach(item=>{
-    const exists=data[bucket].some(x=>x.planKey===item.planKey || (keyFields && keyFields.every(k=>x[k]===item[k])));
-    if(!exists)data[bucket].push({...item,id:uid()});
-  });
-  add('goals',[
-    {planKey:'five-expert',title:'Become a highly skilled, well-paid international WordPress & Technical SEO expert',horizon:'5-Year',due:'2031-12-31',status:'In progress',notes:'Build deep technical expertise, a trusted international reputation and strong remote-client income.'},
-    {planKey:'five-agency',title:'Found and lead a profitable digital marketing agency',horizon:'5-Year',due:'2031-12-31',status:'In progress',notes:'Build standardized services, recurring clients, a capable team and documented systems.'},
-    {planKey:'five-business',title:'Own multiple successful online businesses',horizon:'5-Year',due:'2031-12-31',status:'Planned',notes:'Validate one additional business at a time; avoid splitting focus too early.'},
-    {planKey:'2027-main',title:'Build a strong international personal brand and acquire independent clients',horizon:'Yearly',due:'2027-12-31',status:'In progress',notes:'ShahAlamDev.com, LinkedIn, proof-based content, case studies and consistent outreach.'},
-    {planKey:'2027-h1',title:'Build the client acquisition and delivery foundation',horizon:'6-Month',due:'2027-06-30',status:'Planned',notes:'Launch portfolio, build proof, validate service offers and establish a repeatable sales/delivery process.'},
-    {planKey:'90-portfolio',title:'Launch ShahAlamDev.com and optimize LinkedIn profile',horizon:'90-Day',due:'2027-03-31',status:'In progress',notes:'Minimal, high-trust portfolio for international local businesses and white-label agency support.'},
-    {planKey:'90-cases',title:'Create 3–5 independent portfolio case studies',horizon:'90-Day',due:'2027-03-31',status:'Planned',notes:'Use self-created demo projects or explicitly approved work only; never expose confidential agency/client assets.'},
-    {planKey:'90-content',title:'Publish 24 LinkedIn posts and 3 short educational videos',horizon:'90-Day',due:'2027-03-31',status:'Planned',notes:'Teach US home-service and local business owners about website performance, conversion and technical SEO.'},
-    {planKey:'90-prospect',title:'Research 50 prospects and send 20+ personalized outreach messages',horizon:'90-Day',due:'2027-03-31',status:'Planned',notes:'LinkedIn primary, Google Maps for research, Upwork secondary.'},
-    {planKey:'90-client',title:'Start first independent international paying client relationship',horizon:'90-Day',due:'2027-03-31',status:'Planned',notes:'Stretch target, not guaranteed; aim for at least 2 serious sales conversations.'}
-  ]);
-  add('tasks',[
-    {planKey:'t-position',title:'Finalize positioning: WordPress Development + Technical SEO + On-page SEO',date:'2027-01-03',priority:'High',category:'Personal brand',done:false},
-    {planKey:'t-domain',title:'Prepare ShahAlamDev.com homepage structure and service pages',date:'2027-01-07',priority:'High',category:'Portfolio',done:false},
-    {planKey:'t-linkedin',title:'Finish LinkedIn headline, About, Services and Featured sections',date:'2027-01-10',priority:'High',category:'Personal brand',done:false},
-    {planKey:'t-case1',title:'Build independent case study 1: local service business website + conversion structure',date:'2027-01-24',priority:'High',category:'Portfolio',done:false},
-    {planKey:'t-case2',title:'Build independent case study 2: Core Web Vitals / performance audit',date:'2027-02-07',priority:'High',category:'Portfolio',done:false},
-    {planKey:'t-case3',title:'Build independent case study 3: technical SEO audit and fixes',date:'2027-02-21',priority:'High',category:'Portfolio',done:false},
-    {planKey:'t-content',title:'Publish first 8 useful LinkedIn posts',date:'2027-01-31',priority:'Medium',category:'Content',done:false},
-    {planKey:'t-video',title:'Record first short educational video explaining a website performance issue',date:'2027-02-05',priority:'Medium',category:'Content',done:false},
-    {planKey:'t-prospects',title:'Research first 25 relevant US local-business prospects',date:'2027-02-14',priority:'High',category:'Client acquisition',done:false},
-    {planKey:'t-outreach',title:'Send first 10 personalized prospect messages and track replies',date:'2027-02-20',priority:'High',category:'Client acquisition',done:false},
-    {planKey:'t-review90',title:'Review 90-day scorecard and plan April–June priorities',date:'2027-03-31',priority:'High',category:'Review',done:false}
-  ]);
-  add('projects',[
-    {planKey:'p-portfolio',name:'ShahAlamDev.com',type:'Personal brand',status:'Active',description:'Primary international portfolio: WordPress Development, Website Performance Audit and Technical SEO.'},
-    {planKey:'p-client',name:'International Client Acquisition',type:'Client project',status:'Active',description:'LinkedIn-led prospecting, Google Maps research, personalized outreach and sales pipeline.'},
-    {planKey:'p-agency',name:'Bangladesh Digital Agency',type:'Agency',status:'Planning',description:'Separate local agency plan; expand WordPress, Local SEO, GBP, GEO/AEO and authority services after validating capacity.'},
-    {planKey:'p-scflow',name:'SCFlow',type:'Online business',status:'On hold',description:'AI-powered music marketing for independent artists; revisit after the core income engine is stable.'}
-  ]);
-  add('learning',[
-    {planKey:'l-cwv',topic:'Core Web Vitals and website performance',resource:'Google PageSpeed Insights, Lighthouse and Search Console',status:'Practicing',notes:'Run audits, identify LCP/INP/CLS bottlenecks and document measurable fixes.'},
-    {planKey:'l-techseo',topic:'Technical SEO and site architecture',resource:'Search Console, crawling tools and structured data documentation',status:'Learning',notes:'Practice crawlability, indexing, canonicalization, schema, internal linking and migrations.'},
-    {planKey:'l-wp',topic:'Advanced WordPress development',resource:'WordPress documentation, PHP/HTML/CSS/JS practice',status:'Practicing',notes:'Improve debugging, theme/plugin customization, security, performance and maintainability.'},
-    {planKey:'l-conversion',topic:'UX, conversion psychology and landing-page structure',resource:'Independent landing-page teardowns and experiments',status:'Planned',notes:'Study hierarchy, CTA placement, trust signals, section flow and lead-generation forms.'},
-    {planKey:'l-sales',topic:'International client communication and consultative selling',resource:'LinkedIn outreach, discovery calls and proposal practice',status:'Planned',notes:'Practice concise audits, discovery questions, proposals, follow-ups and expectation setting.'},
-    {planKey:'l-ai',topic:'AI-assisted workflows and GEO/AEO fundamentals',resource:'Hands-on research and documented experiments',status:'Planned',notes:'Use AI to improve research and production; verify facts and keep client data confidential.'}
-  ]);
-  add('ideas',[
-    {planKey:'i-audit',title:'60-second website audit videos',category:'Content',description:'Short videos showing one real, publicly visible website issue and one practical improvement; avoid exposing private client work.'},
-    {planKey:'i-tool',title:'AI Visibility / SEO audit tool',category:'Product',description:'Potential future tool for local businesses; validate demand before development.'},
-    {planKey:'i-agent',title:'Page-speed improvement agent',category:'Technology',description:'Future experiment to streamline repeatable performance checks and recommendations.'},
-    {planKey:'i-brand',title:'Archvora brand concept',category:'Business',description:'Possible future consulting/agency brand direction; keep separate from the ShahAlamDev personal portfolio until validated.'}
-  ]);
-  add('journal',[
-    {planKey:'j-roadmap',title:'Five-year direction and 2027 execution plan',date:'2026-12-28',summary:'Agreed direction: become a highly skilled, well-paid international WordPress/SEO expert; found and lead a digital agency; and own multiple successful online businesses. The first priority is to build the personal brand and acquire international clients.',decisions:'2027 is the foundation year. Focus first on ShahAlamDev.com, LinkedIn, independent case studies, technical expertise and international client acquisition. Keep the current job while building independent income. Keep monthly development spending below ৳5,000 (working estimate around ৳3,500).',actions:'Launch ShahAlamDev.com\nOptimize LinkedIn profile\nCreate 3–5 independent case studies\nPublish 24 LinkedIn posts and 3 educational videos in 90 days\nResearch 50 prospects and send 20+ personalized outreach messages\nAim for 2+ serious sales conversations and first independent client'} 
-  ]);
-}
-addAgreedPlan();
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));return x&&x.goals?x:structuredClone(seed)}catch(e){return structuredClone(seed)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-const $=id=>document.getElementById(id);
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function dateNow(){return new Date().toISOString().slice(0,10)}
-function titleCase(s){return s.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase())}
-const names={masterplan:['Master Plan','মূল পরিকল্পনা'],dashboard:['Dashboard','ড্যাশবোর্ড'],goals:['Goals','লক্ষ্য'],tasks:['Daily Planner','দৈনিক পরিকল্পনা'],projects:['Projects','প্রজেক্ট'],crm:['Client CRM','ক্লায়েন্ট CRM'],learning:['Learning','শেখা'],finance:['Finance','অর্থ'],ideas:['Idea Vault','আইডিয়া ভল্ট'],journal:['ChatGPT Journal','চ্যাটজিপিটি জার্নাল'],reports:['Reports','রিপোর্ট'],settings:['Settings & Backup','সেটিংস ও ব্যাকআপ']};
-function go(page){current=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=names[page][lang==='en'?0:1];render()}
-$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
-$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-$('langBtn').onclick=()=>{lang=lang==='en'?'bn':'en';$('langBtn').textContent=lang==='en'?'বাংলা':'English';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('pageTitle').textContent=names[current][lang==='en'?0:1]};
-function stat(label,value,sub=''){return `<div class="card stat"><div class="label">${label}</div><div class="num">${value}</div><div class="label">${sub}</div></div>`}
-function render(){
-let done=data.tasks.filter(x=>x.done).length,open=data.tasks.length-done,active=data.projects.filter(x=>x.status==='Active').length;
-$('stats').innerHTML=stat('Open tasks',open,'Across your planner')+stat('Completed tasks',done,'Keep momentum')+stat('Active projects',active,'Current focus')+stat('Prospects',data.crm.length,'In your pipeline');
-let todays=data.tasks.filter(x=>x.date===dateNow()&&!x.done);$('todayTasks').innerHTML=todays.length?todays.map(taskHTML).join(''):'<div class="empty">No tasks due today. Add one important action.</div>';
-let goalPct=Math.round(data.goals.filter(g=>g.status==='Completed').length/Math.max(1,data.goals.length)*100);
-$('mission').innerHTML=`<div style="display:flex;justify-content:space-between"><b>Goal completion</b><b>${goalPct}%</b></div><div class="progress" style="margin:10px 0 16px"><span style="width:${goalPct}%"></span></div><div class="muted" style="font-size:13px">${data.goals.length} goals · ${data.goals.filter(g=>g.status==='In progress').length} in progress</div><p style="font-size:13px">90-day focus: portfolio, proof of expertise, targeted outreach and first independent client.</p>`;
-$('dashProjects').innerHTML=data.projects.filter(p=>p.status!=='On hold').slice(0,4).map(p=>`<div class="item"><div class="grow"><strong>${esc(p.name)}</strong><span class="muted">${esc(p.description)}</span></div><span class="tag">${esc(p.status)}</span></div>`).join('')||'<div class="empty">No active projects.</div>';
-renderGoals();renderTasks();renderProjects();renderCRM();renderLearning();renderFinance();renderIdeas();renderJournal();renderReports();$('storageInfo').textContent=`${Object.values(data).reduce((n,a)=>n+a.length,0)} records saved · Browser storage`;
-}
-function taskHTML(t){return `<div class="item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}',this.checked)"><div class="grow"><strong style="${t.done?'text-decoration:line-through;opacity:.55':''}">${esc(t.title)}</strong><span class="muted">${esc(t.date||'No date')} · ${esc(t.category||'General')} · ${esc(t.priority||'Normal')}</span></div><button class="btn" onclick="editItem('tasks','${t.id}')">Edit</button></div>`}
-function renderGoals(){let f=$('goalFilter')?.value||'';let a=data.goals.filter(g=>!f||g.horizon===f);$('goalsList').innerHTML=a.map(g=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(g.title)}</b><span class="tag">${esc(g.horizon)}</span></div><p class="muted">${esc(g.notes||'')}</p><div class="item"><span class="muted">${esc(g.due||'No deadline')}</span><span class="grow"></span><select style="width:auto" onchange="updateField('goals','${g.id}','status',this.value)">${['Planned','In progress','Completed','Paused'].map(s=>`<option ${g.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn" onclick="editItem('goals','${g.id}')">Edit</button><button class="btn danger" onclick="del('goals','${g.id}')">×</button></div></div>`).join('')||'<div class="empty">No goals yet.</div>'}
-function renderTasks(){let f=$('taskFilter')?.value||'';let a=data.tasks.filter(t=>f==='Today'?t.date===dateNow():f==='Upcoming'?t.date>dateNow()&&!t.done:f==='Done'?t.done:true).sort((a,b)=>(a.date||'').localeCompare(b.date||''));$('tasksList').innerHTML=a.map(taskHTML).join('')||'<div class="empty">No matching tasks.</div>'}
-function renderProjects(){$('projectsList').innerHTML=data.projects.map(p=>`<div class="card"><span class="tag">${esc(p.type)}</span><h3>${esc(p.name)}</h3><p class="muted">${esc(p.description)}</p><div class="item"><select onchange="updateField('projects','${p.id}','status',this.value)">${['Planning','Active','On hold','Completed'].map(s=>`<option ${p.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn" onclick="editItem('projects','${p.id}')">Edit</button><button class="btn danger" onclick="del('projects','${p.id}')">×</button></div></div>`).join('')||'<div class="empty">No projects yet.</div>'}
-function renderCRM(){let q=($('crmSearch')?.value||'').toLowerCase();$('crmRows').innerHTML=data.crm.filter(c=>(c.business+c.contact+c.website).toLowerCase().includes(q)).map(c=>`<tr><td><b>${esc(c.business)}</b><br><span class="muted">${esc(c.location||'')}</span></td><td>${esc(c.contact||'')}</td><td>${c.website?`<a href="${esc(c.website)}" target="_blank" rel="noopener">${esc(c.website)}</a>`:''}</td><td><select onchange="updateField('crm','${c.id}','status',this.value)">${['Researching','Qualified','Contacted','Replied','Meeting scheduled','Proposal sent','Won','Lost'].map(s=>`<option ${c.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(c.followup||'')}</td><td><button class="btn" onclick="editItem('crm','${c.id}')">Edit</button> <button class="btn danger" onclick="del('crm','${c.id}')">×</button></td></tr>`).join('')}
-function renderLearning(){$('learningList').innerHTML=data.learning.map(x=>`<div class="item"><div class="grow"><b>${esc(x.topic)}</b><div class="muted">${esc(x.resource||'')} · ${esc(x.status||'Planned')}</div><div>${esc(x.notes||'')}</div></div><button class="btn" onclick="editItem('learning','${x.id}')">Edit</button><button class="btn danger" onclick="del('learning','${x.id}')">×</button></div>`).join('')||'<div class="empty">Add a skill or learning goal.</div>'}
-function renderFinance(){let inc=data.finance.filter(x=>x.type==='Income').reduce((s,x)=>s+Number(x.amount),0),out=data.finance.filter(x=>x.type==='Expense').reduce((s,x)=>s+Number(x.amount),0);$('financeStats').innerHTML=stat('Income',`৳${inc.toLocaleString()}`,'Recorded')+stat('Expenses',`৳${out.toLocaleString()}`,'Recorded')+stat('Net',`৳${(inc-out).toLocaleString()}`,'Income minus expenses')+stat('Transactions',data.finance.length,'Total records');$('financeRows').innerHTML=data.finance.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.category)}</td><td>${esc(x.note||'')}</td><td>৳${Number(x.amount).toLocaleString()}</td><td><button class="btn danger" onclick="del('finance','${x.id}')">×</button></td></tr>`).join('')}
-function renderIdeas(){$('ideasList').innerHTML=data.ideas.map(x=>`<div class="card"><span class="tag">${esc(x.category||'Idea')}</span><h3>${esc(x.title)}</h3><p class="muted">${esc(x.description||'')}</p><button class="btn" onclick="editItem('ideas','${x.id}')">Edit</button> <button class="btn danger" onclick="del('ideas','${x.id}')">Delete</button></div>`).join('')||'<div class="empty">Capture ideas before they disappear.</div>'}
-function renderJournal(){$('journalList').innerHTML=data.journal.slice().reverse().map(x=>`<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(x.title)}</b><span class="muted">${esc(x.date)}</span></div><p>${esc(x.summary)}</p>${x.decisions?`<p><b>Decisions:</b> ${esc(x.decisions)}</p>`:''}${x.actions?`<p><b>Actions:</b> ${esc(x.actions)}</p>`:''}<button class="btn" onclick="journalToTasks('${x.id}')">Create action tasks</button> <button class="btn danger" onclick="del('journal','${x.id}')">Delete</button></div>`).join('')||'<div class="empty">Save useful ChatGPT discussions, decisions and action items here.</div>'}
-function renderReports(){let done=data.tasks.filter(t=>t.done).length;$('reportStats').innerHTML=stat('Tasks completed',done,'All time')+stat('Goals',data.goals.length,'Tracked')+stat('Prospects',data.crm.length,'Tracked')+stat('Learning items',data.learning.length,'Tracked');$('reviews').innerHTML=data.reviews.slice().reverse().map(r=>`<div class="item"><div class="grow"><b>${esc(r.date)} · ${esc(r.next)}</b><div class="muted">Wins: ${esc(r.win)}<br>Improve: ${esc(r.improve)}</div></div></div>`).join('')}
-function field(name,label,type='text',opts=null,full=false){let html=type==='textarea'?`<textarea name="${name}"></textarea>`:type==='select'?`<select name="${name}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${name}" type="${type}" ${type==='number'?'min="0" step="0.01"':''}>`;return `<div class="field ${full?'full':''}"><label>${label}</label>${html}</div>`}
-const schemas={
-goals:[['title','Goal title','text'],['horizon','Horizon','select',['5-Year','Yearly','6-Month','90-Day']],['due','Target date','date'],['status','Status','select',['Planned','In progress','Completed','Paused']],['notes','Notes','textarea',null,true]],
-tasks:[['title','Task','text'],['date','Due date','date'],['priority','Priority','select',['High','Medium','Low']],['category','Category','text']],
-projects:[['name','Project name','text'],['type','Type','select',['Personal brand','Agency','Client project','Online business','Learning']],['status','Status','select',['Planning','Active','On hold','Completed']],['description','Description','textarea',null,true]],
-crm:[['business','Business name','text'],['contact','Contact person','text'],['location','Location','text'],['website','Website URL','url'],['problem','Opportunity / website problem','textarea',null,true],['method','Contact method','select',['Email','LinkedIn','Website form','Other']],['status','Status','select',['Researching','Qualified','Contacted','Replied','Meeting scheduled','Proposal sent','Won','Lost']],['followup','Follow-up date','date']],
-learning:[['topic','Skill / topic','text'],['resource','Resource','text'],['status','Status','select',['Planned','Learning','Practicing','Completed']],['notes','Practice notes','textarea',null,true]],
-finance:[['type','Transaction type','select',['Income','Expense']],['date','Date','date'],['category','Category','text'],['amount','Amount in BDT','number'],['note','Note','text']],
-ideas:[['title','Idea title','text'],['category','Category','select',['Business','Product','Content','Technology','Personal']],['description','Description','textarea',null,true]],
-journal:[['title','Discussion title','text'],['date','Date','date'],['summary','Discussion summary','textarea',null,true],['decisions','Important decisions','textarea',null,true],['actions','Action items (one per line)','textarea',null,true]]
+<!-- Mobile Bottom Nav -->
+<nav class="bottom-nav" id="bottomNav" aria-label="Quick navigation">
+  <button type="button" data-page="dashboard" class="active"><span class="ico">⌂</span><span>Home</span></button>
+  <button type="button" data-page="tasks"><span class="ico">✓</span><span>Tasks</span></button>
+  <button type="button" data-page="crm"><span class="ico">♧</span><span>CRM</span></button>
+  <button type="button" data-page="goals"><span class="ico">◎</span><span>Goals</span></button>
+  <button type="button" id="moreNavBtn"><span class="ico">☰</span><span>More</span></button>
+</nav>
+
+<!-- Entry Modal -->
+<dialog id="modal">
+  <div class="modal">
+    <div class="modalhead">
+      <h2 id="modalTitle">Add item</h2>
+      <button class="close" type="button" onclick="modal.close()" aria-label="Close modal">✕</button>
+    </div>
+    <div class="form-error" id="formError" role="alert"></div>
+    <form id="entryForm" novalidate>
+      <div id="formFields" class="formgrid"></div>
+      <div class="formactions">
+        <button type="button" class="btn" onclick="modal.close()">Cancel</button>
+        <button class="btn primary" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Quick Add Modal -->
+<dialog id="quickModal">
+  <div class="modal">
+    <div class="modalhead">
+      <h2 data-i18n="quick_add_title">Quick add</h2>
+      <button class="close" type="button" onclick="quickModal.close()" aria-label="Close modal">✕</button>
+    </div>
+    <div class="quick-grid" id="quickGrid"></div>
+  </div>
+</dialog>
+
+<!-- Confirm Modal -->
+<dialog id="confirmModal" style="width:min(420px,calc(100% - 24px))">
+  <div class="modal">
+    <div class="modalhead">
+      <h2 id="confirmTitle">Confirm action</h2>
+      <button class="close" type="button" onclick="resolveConfirm(false)" aria-label="Close">✕</button>
+    </div>
+    <p id="confirmMsg" class="muted" style="margin:0 0 18px"></p>
+    <div class="formactions" style="border-top:0;padding-top:0;margin-top:0">
+      <button type="button" class="btn" onclick="resolveConfirm(false)">Cancel</button>
+      <button type="button" class="btn primary" id="confirmOkBtn" onclick="resolveConfirm(true)">Confirm</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+const KEY = 'shahalam_os_v1';
+const PREFS_KEY = 'shahalam_os_prefs_v1';
+const MONTHLY_BUDGET_CAP = 5000;
+const MONTHLY_BUDGET_TARGET = 3500;
+
+const emptySeed = () => ({
+  goals: [], tasks: [], projects: [], crm: [], learning: [],
+  finance: [], ideas: [], journal: [], reviews: [], scorecard: {}
+});
+
+const SCORECARD_ITEMS = [
+  { key: 'sc-site', label: 'ShahAlamDev.com launched and LinkedIn optimized.' },
+  { key: 'sc-cases', label: '3–5 strong independent portfolio case studies built.' },
+  { key: 'sc-posts', label: '24 useful LinkedIn posts published.' },
+  { key: 'sc-videos', label: '3 short educational videos recorded.' },
+  { key: 'sc-prospects', label: '50 relevant prospects researched.' },
+  { key: 'sc-outreach', label: '20+ personalized outreach messages sent.' },
+  { key: 'sc-client', label: '2+ serious sales calls / first independent paying client.' }
+];
+
+const RHYTHM = [
+  { day: 6, name: 'Saturday', focus: 'Technical learning and hands-on practice.' },
+  { day: 0, name: 'Sunday', focus: 'Portfolio and case-study building.' },
+  { day: 1, name: 'Monday', focus: 'LinkedIn content and educational video.' },
+  { day: 2, name: 'Tuesday', focus: 'Research 8–10 suitable prospects.' },
+  { day: 3, name: 'Wednesday', focus: 'Personalized outreach.' },
+  { day: 4, name: 'Thursday', focus: 'Follow-ups, review and planning.' },
+  { day: 5, name: 'Friday', focus: 'Rest and family time.' }
+];
+
+const I18N = {
+  en: {
+    nav_dashboard: 'Dashboard', nav_tasks: 'Daily Planner', nav_goals: 'Goals',
+    nav_masterplan: 'Master Plan', nav_projects: 'Projects', nav_crm: 'Client CRM',
+    nav_learning: 'Learning', nav_finance: 'Finance', nav_ideas: 'Idea Vault',
+    nav_journal: 'ChatGPT Journal', nav_reports: 'Reports', nav_settings: 'Settings & Backup',
+    quick_add: 'Quick add', quick_add_title: 'What would you like to add?',
+    todays_priorities: "Today's priorities", view_all: 'View all', add: 'Add',
+    mission_90: '90-day mission', todays_rhythm: "Today's focus rhythm",
+    active_projects: 'Active projects', manage: 'Manage', monthly_budget: 'Monthly dev budget',
+    open_finance: 'Finance', add_goal: 'Add goal', add_project: 'Add project', add_prospect: 'Add prospect'
+  },
+  bn: {
+    nav_dashboard: 'ড্যাশবোর্ড', nav_tasks: 'দৈনিক পরিকল্পনা', nav_goals: 'লক্ষ্য',
+    nav_masterplan: 'মূল পরিকল্পনা', nav_projects: 'প্রজেক্ট', nav_crm: 'ক্লায়েন্ট CRM',
+    nav_learning: 'শেখা', nav_finance: 'অর্থ', nav_ideas: 'আইডিয়া ভল্ট',
+    nav_journal: 'চ্যাটজিপিটি জার্নাল', nav_reports: 'রিপোর্ট', nav_settings: 'সেটিংস ও ব্যাকআপ',
+    quick_add: 'দ্রুত যোগ', quick_add_title: 'কী যোগ করতে চান?',
+    todays_priorities: 'আজকের অগ্রাধিকার', view_all: 'সব দেখুন', add: 'যোগ',
+    mission_90: '৯০ দিনের লক্ষ্য', todays_rhythm: 'আজকের কাজের ধারা',
+    active_projects: 'চলমান প্রজেক্ট', manage: 'ব্যবস্থাপনা', monthly_budget: 'মাসিক ডেভ বাজেট',
+    open_finance: 'অর্থ', add_goal: 'লক্ষ্য যোগ', add_project: 'প্রজেক্ট যোগ', add_prospect: 'প্রসপেক্ট যোগ'
+  }
 };
-function openForm(type,item=null){editing=item?{type,id:item.id}:null;let s=schemas[type];$('modalTitle').textContent=(item?'Edit ':'Add ')+type.slice(0,-1);$('formFields').innerHTML=s.map(([n,l,t,o,full])=>field(n,l,t,o,full)).join('');let f=$('entryForm');s.forEach(([n])=>{if(item&&item[n]!=null)f.elements[n].value=item[n];else if(n==='date'||n==='due')f.elements[n].value=dateNow()});$('modal').showModal()}
-function editItem(type,id){openForm(type,data[type].find(x=>x.id===id))}
-$('entryForm').onsubmit=e=>{e.preventDefault();let type=editing?.type||current;let obj={};schemas[type].forEach(([n])=>obj[n]=e.target.elements[n].value.trim());if(type==='finance')obj.amount=Number(obj.amount||0);if(editing){Object.assign(data[type].find(x=>x.id===editing.id),obj)}else{obj.id=uid();if(type==='tasks')obj.done=false;data[type].push(obj)}$('modal').close();save()};
-function toggleTask(id,v){let x=data.tasks.find(t=>t.id===id);x.done=v;save()}
-function updateField(type,id,k,v){let x=data[type].find(a=>a.id===id);x[k]=v;save()}
-function del(type,id){if(confirm('Delete this record?')){data[type]=data[type].filter(x=>x.id!==id);save()}}
-function journalToTasks(id){let x=data.journal.find(j=>j.id===id);let lines=(x.actions||'').split('\n').map(s=>s.replace(/^[-•\d.)\s]+/,'').trim()).filter(Boolean);if(!lines.length){alert('No action items found. Add action items, one per line.');return}lines.forEach(title=>data.tasks.push({id:uid(),title,date:dateNow(),priority:'Medium',category:'From ChatGPT discussion',done:false}));save();alert(lines.length+' tasks created.')}
-function saveReview(){data.reviews.push({date:dateNow(),win:$('reviewWin').value,improve:$('reviewImprove').value,next:$('reviewNext').value});$('reviewWin').value=$('reviewImprove').value=$('reviewNext').value='';save()}
-function exportData(){let blob=new Blob([JSON.stringify({app:'Shah Alam OS',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shah-alam-os-backup-'+dateNow()+'.json';a.click();URL.revokeObjectURL(a.href)}
-$('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let parsed=JSON.parse(await file.text());let incoming=parsed.data||parsed;if(!incoming.goals||!incoming.tasks)throw Error('Invalid backup');if(!confirm('Restore backup? This replaces the data currently stored in this browser.'))return;data=incoming;save();alert('Backup restored.')}catch(err){alert('Could not restore backup: '+err.message)}e.target.value=''}
-function clearData(){if(confirm('Permanently delete all Shah Alam OS data from this browser? Export a backup first if needed.')){localStorage.removeItem(KEY);data={goals:[],tasks:[],projects:[],crm:[],learning:[],finance:[],ideas:[],journal:[],reviews:[]};save()}}
-function copyReport(){let txt=`SHAH ALAM OS — PROGRESS REPORT\nDate: ${dateNow()}\nGoals: ${data.goals.length}\nTasks: ${data.tasks.filter(x=>x.done).length} completed / ${data.tasks.length} total\nProjects: ${data.projects.length}\nProspects: ${data.crm.length}\nLearning items: ${data.learning.length}\n\nOPEN TASKS:\n${data.tasks.filter(x=>!x.done).map(x=>'- '+x.title+' ('+x.date+')').join('\n')}\n\nCLIENT PIPELINE:\n${data.crm.map(x=>'- '+x.business+': '+x.status).join('\n')}`;navigator.clipboard?.writeText(txt).then(()=>alert('Report copied.')).catch(()=>prompt('Copy your report:',txt))}
-$('quickAdd').onclick=()=>{let t=prompt('What would you like to add? Type: task, goal, project, prospect, learning, idea, discussion, finance');if(!t)return;let map={task:'tasks',goal:'goals',project:'projects',prospect:'crm',learning:'learning',idea:'ideas',discussion:'journal',finance:'finance'};if(map[t.toLowerCase()])openForm(map[t.toLowerCase()]);else alert('Type one of: '+Object.keys(map).join(', '))}
-$('goalFilter').onchange=renderGoals;$('taskFilter').onchange=renderTasks;$('crmSearch').oninput=renderCRM;
-render();
+
+const PAGE_NAMES = {
+  masterplan: ['Master Plan', 'মূল পরিকল্পনা'],
+  dashboard: ['Dashboard', 'ড্যাশবোর্ড'],
+  goals: ['Goals', 'লক্ষ্য'],
+  tasks: ['Daily Planner', 'দৈনিক পরিকল্পনা'],
+  projects: ['Projects', 'প্রজেক্ট'],
+  crm: ['Client CRM', 'ক্লায়েন্ট CRM'],
+  learning: ['Learning', 'শেখা'],
+  finance: ['Finance', 'অর্থ'],
+  ideas: ['Idea Vault', 'আইডিয়া ভল্ট'],
+  journal: ['ChatGPT Journal', 'চ্যাটজিপিটি জার্নাল'],
+  reports: ['Reports', 'রিপোর্ট'],
+  settings: ['Settings & Backup', 'সেটিংস ও ব্যাকআপ']
+};
+
+const TYPE_LABELS = {
+  goals: 'Goal', tasks: 'Task', projects: 'Project', crm: 'Prospect',
+  learning: 'Learning Item', finance: 'Transaction', ideas: 'Idea', journal: 'Discussion'
+};
+
+const CRM_STAGES = ['Researching', 'Qualified', 'Contacted', 'Replied', 'Meeting scheduled', 'Proposal sent', 'Won', 'Lost'];
+
+const SCHEMAS = {
+  goals: [
+    ['title', 'Goal title', 'text', null, true, true],
+    ['horizon', 'Horizon', 'select', ['5-Year', 'Yearly', '6-Month', '90-Day'], false, false],
+    ['due', 'Target date', 'date', null, false, false],
+    ['status', 'Status', 'select', ['Planned', 'In progress', 'Completed', 'Paused'], false, false],
+    ['notes', 'Notes', 'textarea', null, true, false]
+  ],
+  tasks: [
+    ['title', 'Task title', 'text', null, true, true],
+    ['date', 'Due date', 'date', null, false, false],
+    ['priority', 'Priority', 'select', ['High', 'Medium', 'Low'], false, false],
+    ['category', 'Category', 'text', null, false, false]
+  ],
+  projects: [
+    ['name', 'Project name', 'text', null, true, true],
+    ['type', 'Type', 'select', ['Personal brand', 'Agency', 'Client project', 'Online business', 'Learning'], false, false],
+    ['status', 'Status', 'select', ['Planning', 'Active', 'On hold', 'Completed'], false, false],
+    ['description', 'Description', 'textarea', null, true, false]
+  ],
+  crm: [
+    ['business', 'Business name', 'text', null, false, true],
+    ['contact', 'Contact person', 'text', null, false, false],
+    ['location', 'Location', 'text', null, false, false],
+    ['website', 'Website URL', 'text', null, false, false],
+    ['method', 'Contact method', 'select', ['LinkedIn', 'Email', 'Website form', 'Upwork', 'Other'], false, false],
+    ['status', 'Stage', 'select', CRM_STAGES, false, false],
+    ['followup', 'Follow-up date', 'date', null, false, false],
+    ['problem', 'Opportunity / website problem', 'textarea', null, true, false]
+  ],
+  learning: [
+    ['topic', 'Skill / topic', 'text', null, true, true],
+    ['resource', 'Resource', 'text', null, false, false],
+    ['status', 'Status', 'select', ['Planned', 'Learning', 'Practicing', 'Completed'], false, false],
+    ['notes', 'Practice notes', 'textarea', null, true, false]
+  ],
+  finance: [
+    ['type', 'Transaction type', 'select', ['Income', 'Expense'], false, false],
+    ['date', 'Date', 'date', null, false, true],
+    ['category', 'Category', 'text', null, false, true],
+    ['amount', 'Amount in BDT', 'number', null, false, true],
+    ['note', 'Note', 'text', null, true, false]
+  ],
+  ideas: [
+    ['title', 'Idea title', 'text', null, true, true],
+    ['category', 'Category', 'select', ['Business', 'Product', 'Content', 'Technology', 'Personal'], false, false],
+    ['description', 'Description', 'textarea', null, true, false]
+  ],
+  journal: [
+    ['title', 'Discussion title', 'text', null, false, true],
+    ['date', 'Date', 'date', null, false, false],
+    ['summary', 'Discussion summary', 'textarea', null, true, true],
+    ['decisions', 'Important decisions', 'textarea', null, true, false],
+    ['actions', 'Action items (one per line)', 'textarea', null, true, false]
+  ]
+};
+
+// Utilities
+const $ = id => document.getElementById(id);
+function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+function esc(s = '') {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function localDateStr(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function localMonthStr(d = new Date()) { return localDateStr(d).slice(0, 7); }
+function sanitizeUrl(raw = '') {
+  const s = String(raw).trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^(javascript|data|vbscript):/i.test(s)) return '';
+  if (/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(s)) return 'https://' + s;
+  return '';
+}
+
+function normalizeData(raw) {
+  const base = emptySeed();
+  if (!raw || typeof raw !== 'object') return base;
+  Object.keys(base).forEach(k => {
+    if (k === 'scorecard') {
+      base.scorecard = raw.scorecard && typeof raw.scorecard === 'object' ? raw.scorecard : {};
+    } else {
+      base[k] = Array.isArray(raw[k]) ? raw[k] : [];
+    }
+  });
+  // Ensure every review has an id so individual reviews can be deleted
+  base.reviews.forEach(r => { if (!r.id) r.id = uid(); });
+  return base;
+}
+
+function loadData() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KEY));
+    return normalizeData(parsed);
+  } catch {
+    return emptySeed();
+  }
+}
+
+function loadPrefs() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PREFS_KEY));
+    return { lang: p?.lang === 'bn' ? 'bn' : 'en', theme: p?.theme === 'dark' ? 'dark' : 'light' };
+  } catch {
+    return { lang: 'en', theme: 'light' };
+  }
+}
+
+let data = loadData();
+let prefs = loadPrefs();
+let current = 'dashboard';
+let activeFormType = null;
+let editingId = null;
+let confirmResolver = null;
+
+function savePrefs() {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch (err) {
+    toast('Could not save data: browser storage is full or blocked.', 'error');
+    return false;
+  }
+  render();
+  return true;
+}
+
+// Seed agreed 2027 plan items without overwriting user records
+function addAgreedPlan(showMsg = false) {
+  let added = 0;
+  const add = (bucket, items) => items.forEach(item => {
+    const exists = data[bucket].some(x => x.planKey === item.planKey);
+    if (!exists) { data[bucket].push({ ...item, id: uid() }); added++; }
+  });
+  add('goals', [
+    { planKey: 'five-expert', title: 'Become a highly skilled, well-paid international WordPress & Technical SEO expert', horizon: '5-Year', due: '2031-12-31', status: 'In progress', notes: 'Build deep technical expertise, a trusted international reputation and strong remote-client income.' },
+    { planKey: 'five-agency', title: 'Found and lead a profitable digital marketing agency', horizon: '5-Year', due: '2031-12-31', status: 'In progress', notes: 'Build standardized services, recurring clients, a capable team and documented systems.' },
+    { planKey: 'five-business', title: 'Own multiple successful online businesses', horizon: '5-Year', due: '2031-12-31', status: 'Planned', notes: 'Validate one additional business at a time; avoid splitting focus too early.' },
+    { planKey: '2027-main', title: 'Build a strong international personal brand and acquire independent clients', horizon: 'Yearly', due: '2027-12-31', status: 'In progress', notes: 'ShahAlamDev.com, LinkedIn, proof-based content, case studies and consistent outreach.' },
+    { planKey: '2027-h1', title: 'Build the client acquisition and delivery foundation', horizon: '6-Month', due: '2027-06-30', status: 'Planned', notes: 'Launch portfolio, build proof, validate service offers and establish a repeatable sales/delivery process.' },
+    { planKey: '90-portfolio', title: 'Launch ShahAlamDev.com and optimize LinkedIn profile', horizon: '90-Day', due: '2027-03-31', status: 'In progress', notes: 'Minimal, high-trust portfolio for international local businesses and white-label agency support.' },
+    { planKey: '90-cases', title: 'Create 3–5 independent portfolio case studies', horizon: '90-Day', due: '2027-03-31', status: 'Planned', notes: 'Use self-created demo projects or explicitly approved work only; never expose confidential agency/client assets.' },
+    { planKey: '90-content', title: 'Publish 24 LinkedIn posts and 3 short educational videos', horizon: '90-Day', due: '2027-03-31', status: 'Planned', notes: 'Teach US home-service and local business owners about website performance, conversion and technical SEO.' },
+    { planKey: '90-prospect', title: 'Research 50 prospects and send 20+ personalized outreach messages', horizon: '90-Day', due: '2027-03-31', status: 'Planned', notes: 'LinkedIn primary, Google Maps for research, Upwork secondary.' },
+    { planKey: '90-client', title: 'Start first independent international paying client relationship', horizon: '90-Day', due: '2027-03-31', status: 'Planned', notes: 'Stretch target, not guaranteed; aim for at least 2 serious sales conversations.' }
+  ]);
+  add('tasks', [
+    { planKey: 't-position', title: 'Finalize positioning: WordPress Development + Technical SEO + On-page SEO', date: '2027-01-03', priority: 'High', category: 'Personal brand', done: false },
+    { planKey: 't-domain', title: 'Prepare ShahAlamDev.com homepage structure and service pages', date: '2027-01-07', priority: 'High', category: 'Portfolio', done: false },
+    { planKey: 't-linkedin', title: 'Finish LinkedIn headline, About, Services and Featured sections', date: '2027-01-10', priority: 'High', category: 'Personal brand', done: false },
+    { planKey: 't-case1', title: 'Build independent case study 1: local service business website + conversion structure', date: '2027-01-24', priority: 'High', category: 'Portfolio', done: false },
+    { planKey: 't-case2', title: 'Build independent case study 2: Core Web Vitals / performance audit', date: '2027-02-07', priority: 'High', category: 'Portfolio', done: false },
+    { planKey: 't-case3', title: 'Build independent case study 3: technical SEO audit and fixes', date: '2027-02-21', priority: 'High', category: 'Portfolio', done: false },
+    { planKey: 't-content', title: 'Publish first 8 useful LinkedIn posts', date: '2027-01-31', priority: 'Medium', category: 'Content', done: false },
+    { planKey: 't-video', title: 'Record first short educational video explaining a website performance issue', date: '2027-02-05', priority: 'Medium', category: 'Content', done: false },
+    { planKey: 't-prospects', title: 'Research first 25 relevant US local-business prospects', date: '2027-02-14', priority: 'High', category: 'Client acquisition', done: false },
+    { planKey: 't-outreach', title: 'Send first 10 personalized prospect messages and track replies', date: '2027-02-20', priority: 'High', category: 'Client acquisition', done: false },
+    { planKey: 't-review90', title: 'Review 90-day scorecard and plan April–June priorities', date: '2027-03-31', priority: 'High', category: 'Review', done: false }
+  ]);
+  add('projects', [
+    { planKey: 'p-portfolio', name: 'ShahAlamDev.com', type: 'Personal brand', status: 'Active', description: 'Primary international portfolio: WordPress Development, Website Performance Audit and Technical SEO.' },
+    { planKey: 'p-client', name: 'International Client Acquisition', type: 'Client project', status: 'Active', description: 'LinkedIn-led prospecting, Google Maps research, personalized outreach and sales pipeline.' },
+    { planKey: 'p-agency', name: 'Bangladesh Digital Agency', type: 'Agency', status: 'Planning', description: 'Separate local agency plan; expand WordPress, Local SEO, GBP, GEO/AEO and authority services after validating capacity.' },
+    { planKey: 'p-scflow', name: 'SCFlow', type: 'Online business', status: 'On hold', description: 'AI-powered music marketing for independent artists; revisit after the core income engine is stable.' }
+  ]);
+  add('learning', [
+    { planKey: 'l-cwv', topic: 'Core Web Vitals and website performance', resource: 'Google PageSpeed Insights, Lighthouse and Search Console', status: 'Practicing', notes: 'Run audits, identify LCP/INP/CLS bottlenecks and document measurable fixes.' },
+    { planKey: 'l-techseo', topic: 'Technical SEO and site architecture', resource: 'Search Console, crawling tools and structured data documentation', status: 'Learning', notes: 'Practice crawlability, indexing, canonicalization, schema, internal linking and migrations.' },
+    { planKey: 'l-wp', topic: 'Advanced WordPress development', resource: 'WordPress documentation, PHP/HTML/CSS/JS practice', status: 'Practicing', notes: 'Improve debugging, theme/plugin customization, security, performance and maintainability.' },
+    { planKey: 'l-conversion', topic: 'UX, conversion psychology and landing-page structure', resource: 'Independent landing-page teardowns and experiments', status: 'Planned', notes: 'Study hierarchy, CTA placement, trust signals, section flow and lead-generation forms.' },
+    { planKey: 'l-sales', topic: 'International client communication and consultative selling', resource: 'LinkedIn outreach, discovery calls and proposal practice', status: 'Planned', notes: 'Practice concise audits, discovery questions, proposals, follow-ups and expectation setting.' },
+    { planKey: 'l-ai', topic: 'AI-assisted workflows and GEO/AEO fundamentals', resource: 'Hands-on research and documented experiments', status: 'Planned', notes: 'Use AI to improve research and production; verify facts and keep client data confidential.' }
+  ]);
+  add('ideas', [
+    { planKey: 'i-audit', title: '60-second website audit videos', category: 'Content', description: 'Short videos showing one real, publicly visible website issue and one practical improvement; avoid exposing private client work.' },
+    { planKey: 'i-tool', title: 'AI Visibility / SEO audit tool', category: 'Product', description: 'Potential future tool for local businesses; validate demand before development.' },
+    { planKey: 'i-agent', title: 'Page-speed improvement agent', category: 'Technology', description: 'Future experiment to streamline repeatable performance checks and recommendations.' },
+    { planKey: 'i-brand', title: 'Archvora brand concept', category: 'Business', description: 'Possible future consulting/agency brand direction; keep separate from the ShahAlamDev personal portfolio until validated.' }
+  ]);
+  add('journal', [
+    { planKey: 'j-roadmap', title: 'Five-year direction and 2027 execution plan', date: '2026-12-28', summary: 'Agreed direction: become a highly skilled, well-paid international WordPress/SEO expert; found and lead a digital agency; and own multiple successful online businesses. First priority is personal brand and international clients.', decisions: '2027 is the foundation year. Focus on ShahAlamDev.com, LinkedIn, independent case studies, technical expertise and international client acquisition. Keep the current job while building independent income. Keep monthly dev spend below ৳5,000 (~৳3,500 target).', actions: 'Launch ShahAlamDev.com\nOptimize LinkedIn profile\nCreate 3–5 independent case studies\nPublish 24 LinkedIn posts and 3 educational videos in 90 days\nResearch 50 prospects and send 20+ personalized outreach messages\nAim for 2+ serious sales conversations and first independent client' }
+  ]);
+  if (added > 0 || showMsg) {
+    save();
+    if (showMsg) toast(added ? `Restored ${added} default plan item(s).` : 'All default 2027 plan items are already present.', 'success');
+  }
+}
+
+// Toast & Confirm UI
+function toast(msg, type = 'info') {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  $('toastWrap').appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.2s ease';
+    setTimeout(() => el.remove(), 220);
+  }, 3000);
+}
+
+function askConfirm(title, message, okLabel = 'Delete', danger = true) {
+  $('confirmTitle').textContent = title;
+  $('confirmMsg').textContent = message;
+  const okBtn = $('confirmOkBtn');
+  okBtn.textContent = okLabel;
+  okBtn.className = danger ? 'btn danger' : 'btn primary';
+  $('confirmModal').showModal();
+  return new Promise(resolve => { confirmResolver = resolve; });
+}
+
+function resolveConfirm(val) {
+  $('confirmModal').close();
+  if (confirmResolver) { confirmResolver(val); confirmResolver = null; }
+}
+
+// Theme & Language
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', prefs.theme);
+  $('themeBtn').textContent = prefs.theme === 'dark' ? '☀️' : '🌙';
+  $('themeColorMeta').setAttribute('content', prefs.theme === 'dark' ? '#0c1722' : '#102a43');
+}
+function toggleTheme() {
+  prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
+  savePrefs();
+  applyTheme();
+}
+function applyLang() {
+  const dict = I18N[prefs.lang];
+  $('langBtn').textContent = prefs.lang === 'en' ? 'বাংলা' : 'English';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  $('pageTitle').textContent = PAGE_NAMES[current][prefs.lang === 'en' ? 0 : 1];
+}
+
+// Navigation & Drawer
+function setDrawer(open) {
+  $('sidebar').classList.toggle('open', open);
+  $('backdrop').classList.toggle('show', open);
+}
+function go(page) {
+  if (!PAGE_NAMES[page]) page = 'dashboard';
+  current = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === page));
+  document.querySelectorAll('#nav button[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  document.querySelectorAll('#bottomNav button[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  $('pageTitle').textContent = PAGE_NAMES[page][prefs.lang === 'en' ? 0 : 1];
+  if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
+  setDrawer(false);
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+// Rendering Helpers
+function stat(label, value, sub = '', cls = '', onClick = '') {
+  return `<div class="card stat ${cls} ${onClick ? 'click' : ''}" ${onClick ? `onclick="${onClick}"` : ''}><div class="label">${esc(label)}</div><div class="num">${esc(value)}</div><div class="sub">${esc(sub)}</div></div>`;
+}
+function statusTagClass(status) {
+  if (['Completed', 'Won', 'Active'].includes(status)) return 'green';
+  if (['In progress', 'Practicing', 'Meeting scheduled', 'Proposal sent', 'Replied', 'Contacted'].includes(status)) return '';
+  if (['On hold', 'Paused', 'Learning', 'Qualified'].includes(status)) return 'amber';
+  if (['Lost'].includes(status)) return 'red';
+  return 'neutral';
+}
+function priorityTag(p = 'Medium') {
+  const cls = p === 'High' ? 'red' : p === 'Low' ? 'neutral' : 'amber';
+  return `<span class="tag ${cls}">${esc(p)}</span>`;
+}
+function taskHTML(t) {
+  const today = localDateStr();
+  const isOverdue = !t.done && t.date && t.date < today;
+  const isToday = !t.done && t.date === today;
+  return `<div class="item ${t.done ? 'done' : ''} ${isOverdue ? 'overdue' : ''}">
+    <input type="checkbox" ${t.done ? 'checked' : ''} aria-label="Mark task completed" onchange="toggleTask('${t.id}',this.checked)">
+    <div class="grow">
+      <strong>${esc(t.title)}</strong>
+      <div class="item-meta">
+        ${priorityTag(t.priority || 'Medium')}
+        ${isOverdue ? '<span class="tag red">Overdue</span>' : isToday ? '<span class="tag green">Today</span>' : ''}
+        <span>${esc(t.date || 'No date')}</span>
+        <span>· ${esc(t.category || 'General')}</span>
+      </div>
+    </div>
+    <div class="item-actions">
+      <button class="btn sm" type="button" onclick="editItem('tasks','${t.id}')">Edit</button>
+      <button class="btn sm danger icon-only" type="button" aria-label="Delete task" onclick="del('tasks','${t.id}')">×</button>
+    </div>
+  </div>`;
+}
+
+// Main Render
+function render() {
+  const today = localDateStr();
+  const month = localMonthStr();
+  const openTasks = data.tasks.filter(x => !x.done);
+  const doneCount = data.tasks.length - openTasks.length;
+  const overdueTasks = openTasks.filter(x => x.date && x.date < today);
+  const activeProjects = data.projects.filter(x => x.status === 'Active');
+
+  // Nav badges
+  $('badge-tasks').textContent = openTasks.length;
+  $('badge-goals').textContent = data.goals.filter(g => g.status !== 'Completed').length;
+  $('badge-crm').textContent = data.crm.filter(c => !['Won', 'Lost'].includes(c.status)).length;
+
+  // Dashboard
+  $('stats').innerHTML =
+    stat('Open tasks', openTasks.length, `${overdueTasks.length} overdue`, overdueTasks.length ? 'warn' : '', "go('tasks')") +
+    stat('Completed tasks', doneCount, `${data.tasks.length} total tracked`, doneCount ? 'good' : '', "go('tasks')") +
+    stat('Active projects', activeProjects.length, `${data.projects.length} total projects`, '', "go('projects')") +
+    stat('Client pipeline', data.crm.length, `${data.crm.filter(c => c.status === 'Won').length} won`, '', "go('crm')");
+
+  const dashTasks = data.tasks
+    .filter(x => !x.done && (x.date === today || (x.date && x.date < today)))
+    .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  $('todayTasks').innerHTML = dashTasks.length
+    ? dashTasks.slice(0, 8).map(taskHTML).join('')
+    : '<div class="empty">No overdue or due-today tasks. Add one important action below!</div>';
+
+  const goalPct = Math.round(data.goals.filter(g => g.status === 'Completed').length / Math.max(1, data.goals.length) * 100);
+  const scDone = SCORECARD_ITEMS.filter(i => data.scorecard[i.key]).length;
+  $('scoreBadge').textContent = `${scDone}/${SCORECARD_ITEMS.length}`;
+  $('mission').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:13.5px"><b>Goal completion</b><b>${goalPct}%</b></div>
+    <div class="progress" style="margin:8px 0 12px"><span style="width:${goalPct}%"></span></div>
+    <div class="muted small">${data.goals.length} goals · ${data.goals.filter(g => g.status === 'In progress').length} in progress · ${scDone}/${SCORECARD_ITEMS.length} scorecard checks</div>`;
+
+  const dow = new Date().getDay();
+  const todayR = RHYTHM.find(r => r.day === dow) || RHYTHM[0];
+  $('todayRhythm').innerHTML = `<div class="tag">${esc(todayR.name)}</div><p style="margin:8px 0 0;font-size:14px">${esc(todayR.focus)}</p>`;
+
+  $('dashProjects').innerHTML = activeProjects.slice(0, 5).map(p =>
+    `<div class="item"><div class="grow"><strong>${esc(p.name)}</strong><span class="muted small">${esc(p.description || '')}</span></div><span class="tag green">${esc(p.status)}</span></div>`
+  ).join('') || '<div class="empty">No active projects right now.</div>';
+
+  const monthExp = data.finance.filter(x => x.type === 'Expense' && (x.date || '').startsWith(month)).reduce((s, x) => s + Number(x.amount || 0), 0);
+  const budPct = Math.min(100, Math.round((monthExp / MONTHLY_BUDGET_CAP) * 100));
+  const budCls = monthExp > MONTHLY_BUDGET_CAP ? 'danger' : monthExp > MONTHLY_BUDGET_TARGET ? 'warn' : '';
+  $('dashBudget').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:13.5px"><b>${esc(month)} spend</b><b>৳${monthExp.toLocaleString()} / ৳${MONTHLY_BUDGET_CAP.toLocaleString()}</b></div>
+    <div class="progress ${budCls}" style="margin:9px 0 10px"><span style="width:${budPct}%"></span></div>
+    <div class="muted small">Working estimate: ৳${MONTHLY_BUDGET_TARGET.toLocaleString()}/month · Remaining: ৳${Math.max(0, MONTHLY_BUDGET_CAP - monthExp).toLocaleString()}</div>`;
+
+  // Master plan dynamic pieces
+  renderMasterPlan();
+  renderGoals();
+  renderTasks();
+  renderProjects();
+  renderCRM();
+  renderLearning();
+  renderFinance();
+  renderIdeas();
+  renderJournal();
+  renderReports();
+
+  // Storage info
+  const bytes = new Blob([localStorage.getItem(KEY) || '']).size;
+  const totalRecords = Object.entries(data).filter(([k]) => Array.isArray(data[k])).reduce((n, [, a]) => n + a.length, 0);
+  $('storageInfo').textContent = `${totalRecords} records saved · ${(bytes / 1024).toFixed(1)} KB used in browser storage`;
+}
+
+function renderMasterPlan() {
+  const scDone = SCORECARD_ITEMS.filter(i => data.scorecard[i.key]).length;
+  const pct = Math.round((scDone / SCORECARD_ITEMS.length) * 100);
+  $('scorecardPct').textContent = `${scDone}/${SCORECARD_ITEMS.length} · ${pct}%`;
+  $('scorecardBar').style.width = `${pct}%`;
+  $('scorecardList').innerHTML = SCORECARD_ITEMS.map(item => `
+    <label class="score-item ${data.scorecard[item.key] ? 'checked' : ''}">
+      <input type="checkbox" ${data.scorecard[item.key] ? 'checked' : ''} onchange="toggleScorecard('${item.key}',this.checked)">
+      <span>${esc(item.label)}</span>
+    </label>
+  `).join('');
+
+  const dow = new Date().getDay();
+  $('rhythmList').innerHTML = RHYTHM.map(r => `
+    <li class="${r.day === dow ? 'today' : ''}"><b>${esc(r.name)}${r.day === dow ? ' •' : ''}</b><span>${esc(r.focus)}</span></li>
+  `).join('');
+}
+
+function renderGoals() {
+  const q = ($('goalSearch')?.value || '').toLowerCase().trim();
+  const h = $('goalFilter')?.value || '';
+  const st = $('goalStatusFilter')?.value || '';
+  const items = data.goals.filter(g =>
+    (!h || g.horizon === h) &&
+    (!st || g.status === st) &&
+    (!q || `${g.title} ${g.notes || ''}`.toLowerCase().includes(q))
+  );
+  const completed = data.goals.filter(g => g.status === 'Completed').length;
+  $('goalsSummary').innerHTML =
+    `<span class="chip">${data.goals.length} Total</span>` +
+    `<span class="chip">${data.goals.filter(g => g.status === 'In progress').length} In progress</span>` +
+    `<span class="chip">${completed} Completed</span>`;
+
+  $('goalsList').innerHTML = items.map(g => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <b style="font-size:15.5px">${esc(g.title)}</b>
+        <span class="tag">${esc(g.horizon)}</span>
+      </div>
+      ${g.notes ? `<p class="muted small" style="margin:8px 0 0">${esc(g.notes)}</p>` : ''}
+      <div class="card-foot">
+        <span class="muted small">Target: ${esc(g.due || 'No deadline')}</span>
+        <div class="item-actions">
+          <select aria-label="Goal status" onchange="updateField('goals','${g.id}','status',this.value)">
+            ${['Planned', 'In progress', 'Completed', 'Paused'].map(s => `<option ${g.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+          <button class="btn sm" type="button" onclick="editItem('goals','${g.id}')">Edit</button>
+          <button class="btn sm danger icon-only" type="button" aria-label="Delete goal" onclick="del('goals','${g.id}')">×</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div class="card empty">No goals match your filters.</div>';
+}
+
+function renderTasks() {
+  const today = localDateStr();
+  const q = ($('taskSearch')?.value || '').toLowerCase().trim();
+  const f = $('taskFilter')?.value || '';
+  const catSel = $('taskCatFilter');
+  const prevCat = catSel.value;
+  const cats = [...new Set(data.tasks.map(t => t.category).filter(Boolean))].sort();
+  catSel.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option ${c === prevCat ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const cat = catSel.value;
+
+  const list = data.tasks.filter(t => {
+    if (cat && t.category !== cat) return false;
+    if (q && !`${t.title} ${t.category || ''}`.toLowerCase().includes(q)) return false;
+    if (f === 'Today') return t.date === today;
+    if (f === 'Overdue') return !t.done && t.date && t.date < today;
+    if (f === 'Upcoming') return !t.done && t.date && t.date > today;
+    if (f === 'High') return !t.done && t.priority === 'High';
+    if (f === 'Done') return t.done;
+    return true;
+  }).sort((a, b) => Number(a.done) - Number(b.done) || (a.date || '9999').localeCompare(b.date || '9999'));
+
+  const open = data.tasks.filter(t => !t.done).length;
+  const overdue = data.tasks.filter(t => !t.done && t.date && t.date < today).length;
+  $('tasksSummary').innerHTML =
+    `<button type="button" class="chip ${f === '' ? 'active' : ''}" onclick="$('taskFilter').value='';renderTasks()">All <span class="cnt">${data.tasks.length}</span></button>` +
+    `<button type="button" class="chip ${f === 'Today' ? 'active' : ''}" onclick="$('taskFilter').value='Today';renderTasks()">Today</button>` +
+    `<button type="button" class="chip ${f === 'Overdue' ? 'active' : ''}" onclick="$('taskFilter').value='Overdue';renderTasks()">Overdue <span class="cnt">${overdue}</span></button>` +
+    `<button type="button" class="chip ${f === 'High' ? 'active' : ''}" onclick="$('taskFilter').value='High';renderTasks()">High Priority</button>` +
+    `<button type="button" class="chip ${f === 'Done' ? 'active' : ''}" onclick="$('taskFilter').value='Done';renderTasks()">Done <span class="cnt">${data.tasks.length - open}</span></button>`;
+
+  $('tasksList').innerHTML = list.map(taskHTML).join('') || '<div class="empty">No matching tasks found.</div>';
+}
+
+function renderProjects() {
+  const f = $('projectStatusFilter')?.value || '';
+  const items = data.projects.filter(p => !f || p.status === f);
+  $('projectsList').innerHTML = items.map(p => `
+    <div class="card" style="display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="tag neutral">${esc(p.type || 'Project')}</span>
+        <span class="tag ${statusTagClass(p.status)}">${esc(p.status)}</span>
+      </div>
+      <h3>${esc(p.name)}</h3>
+      <p class="muted small" style="flex:1;margin:0">${esc(p.description || '')}</p>
+      <div class="card-foot">
+        <select aria-label="Project status" onchange="updateField('projects','${p.id}','status',this.value)">
+          ${['Planning', 'Active', 'On hold', 'Completed'].map(s => `<option ${p.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <div class="item-actions">
+          <button class="btn sm" type="button" onclick="editItem('projects','${p.id}')">Edit</button>
+          <button class="btn sm danger icon-only" type="button" aria-label="Delete project" onclick="del('projects','${p.id}')">×</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div class="card empty" style="grid-column:1/-1">No projects match this filter.</div>';
+}
+
+function renderCRM() {
+  const q = ($('crmSearch')?.value || '').toLowerCase().trim();
+  const stFilter = $('crmStatusFilter')?.value || '';
+
+  const counts = {};
+  CRM_STAGES.forEach(s => counts[s] = 0);
+  data.crm.forEach(c => { counts[c.status] = (counts[c.status] || 0) + 1; });
+
+  $('crmChips').innerHTML =
+    `<button type="button" class="chip ${stFilter === '' ? 'active' : ''}" onclick="$('crmStatusFilter').value='';renderCRM()">All <span class="cnt">${data.crm.length}</span></button>` +
+    CRM_STAGES.filter(s => counts[s] > 0 || stFilter === s).map(s =>
+      `<button type="button" class="chip ${stFilter === s ? 'active' : ''}" onclick="$('crmStatusFilter').value='${s}';renderCRM()">${esc(s)} <span class="cnt">${counts[s] || 0}</span></button>`
+    ).join('');
+
+  const items = data.crm.filter(c =>
+    (!stFilter || c.status === stFilter) &&
+    (!q || `${c.business} ${c.contact || ''} ${c.website || ''} ${c.problem || ''} ${c.location || ''}`.toLowerCase().includes(q))
+  );
+
+  $('crmRows').innerHTML = items.map(c => {
+    const safeUrl = sanitizeUrl(c.website);
+    return `<tr>
+      <td class="primary-cell">
+        <b>${esc(c.business)}</b>
+        ${c.location ? `<div class="muted small">${esc(c.location)}${c.method ? ` · ${esc(c.method)}` : ''}</div>` : (c.method ? `<div class="muted small">${esc(c.method)}</div>` : '')}
+        ${c.problem ? `<div class="crm-problem">${esc(c.problem)}</div>` : ''}
+      </td>
+      <td data-label="Contact">${esc(c.contact || '—')}</td>
+      <td data-label="Website">${safeUrl ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.website)}</a>` : (c.website ? esc(c.website) : '—')}</td>
+      <td data-label="Stage">
+        <select aria-label="Lead stage" onchange="updateField('crm','${c.id}','status',this.value)">
+          ${CRM_STAGES.map(s => `<option ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td data-label="Follow-up">${esc(c.followup || '—')}</td>
+      <td data-label="Actions">
+        <div class="cell-actions">
+          <button class="btn sm" type="button" onclick="editItem('crm','${c.id}')">Edit</button>
+          <button class="btn sm danger icon-only" type="button" aria-label="Delete prospect" onclick="del('crm','${c.id}')">×</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  $('crmEmpty').style.display = items.length ? 'none' : 'block';
+}
+
+function renderLearning() {
+  const q = ($('learningSearch')?.value || '').toLowerCase().trim();
+  const f = $('learningFilter')?.value || '';
+  const items = data.learning.filter(x =>
+    (!f || x.status === f) &&
+    (!q || `${x.topic} ${x.resource || ''} ${x.notes || ''}`.toLowerCase().includes(q))
+  );
+  $('learningList').innerHTML = items.map(x => `
+    <div class="item">
+      <div class="grow">
+        <strong>${esc(x.topic)}</strong>
+        <div class="muted small">${esc(x.resource || '')}</div>
+        ${x.notes ? `<div class="small" style="margin-top:4px">${esc(x.notes)}</div>` : ''}
+      </div>
+      <div class="item-actions">
+        <select style="width:auto;min-height:32px;padding:5px 8px;font-size:12.5px" aria-label="Learning status" onchange="updateField('learning','${x.id}','status',this.value)">
+          ${['Planned', 'Learning', 'Practicing', 'Completed'].map(s => `<option ${x.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <button class="btn sm" type="button" onclick="editItem('learning','${x.id}')">Edit</button>
+        <button class="btn sm danger icon-only" type="button" aria-label="Delete learning item" onclick="del('learning','${x.id}')">×</button>
+      </div>
+    </div>
+  `).join('') || '<div class="empty">No learning items match your filter.</div>';
+}
+
+function renderFinance() {
+  const monthSel = $('financeMonthFilter');
+  const prevMonth = monthSel.value;
+  const curMonth = localMonthStr();
+  const months = [...new Set([curMonth, ...data.finance.map(x => (x.date || '').slice(0, 7)).filter(Boolean)])].sort().reverse();
+  monthSel.innerHTML = '<option value="">All months</option>' + months.map(m => `<option ${m === prevMonth ? 'selected' : ''}>${m}</option>`).join('');
+  const mFilter = monthSel.value;
+  const tFilter = $('financeTypeFilter')?.value || '';
+
+  const filtered = data.finance.filter(x =>
+    (!mFilter || (x.date || '').startsWith(mFilter)) &&
+    (!tFilter || x.type === tFilter)
+  );
+  const inc = filtered.filter(x => x.type === 'Income').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const out = filtered.filter(x => x.type === 'Expense').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const net = inc - out;
+
+  $('financeStats').innerHTML =
+    stat('Income', `৳${inc.toLocaleString()}`, mFilter || 'All time', 'good') +
+    stat('Expenses', `৳${out.toLocaleString()}`, mFilter || 'All time', out > MONTHLY_BUDGET_CAP && mFilter ? 'warn' : '') +
+    stat('Net balance', `৳${net.toLocaleString()}`, 'Income minus expenses', net < 0 ? 'warn' : '') +
+    stat('Transactions', filtered.length, `${data.finance.length} total`);
+
+  const targetMonth = mFilter || curMonth;
+  const monthExp = data.finance.filter(x => x.type === 'Expense' && (x.date || '').startsWith(targetMonth)).reduce((s, x) => s + Number(x.amount || 0), 0);
+  const pct = Math.min(100, Math.round((monthExp / MONTHLY_BUDGET_CAP) * 100));
+  const barCls = monthExp > MONTHLY_BUDGET_CAP ? 'danger' : monthExp > MONTHLY_BUDGET_TARGET ? 'warn' : '';
+  $('budgetCard').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <b>Monthly development budget (${esc(targetMonth)})</b>
+      <span class="tag ${monthExp > MONTHLY_BUDGET_CAP ? 'red' : monthExp > MONTHLY_BUDGET_TARGET ? 'amber' : 'green'}">৳${monthExp.toLocaleString()} / ৳${MONTHLY_BUDGET_CAP.toLocaleString()}</span>
+    </div>
+    <div class="progress ${barCls}" style="margin:10px 0 8px"><span style="width:${pct}%"></span></div>
+    <div class="muted small">Working estimate: ৳${MONTHLY_BUDGET_TARGET.toLocaleString()}/month · Strict cap: ৳${MONTHLY_BUDGET_CAP.toLocaleString()}/month · Remaining: ৳${Math.max(0, MONTHLY_BUDGET_CAP - monthExp).toLocaleString()}</div>`;
+
+  $('financeRows').innerHTML = filtered.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(x => `
+    <tr>
+      <td class="primary-cell" data-label="Date">${esc(x.date || '—')}</td>
+      <td data-label="Type"><span class="tag ${x.type === 'Income' ? 'green' : 'red'}">${esc(x.type)}</span></td>
+      <td data-label="Category">${esc(x.category || '—')}</td>
+      <td data-label="Note">${esc(x.note || '—')}</td>
+      <td class="num" data-label="Amount"><b>৳${Number(x.amount || 0).toLocaleString()}</b></td>
+      <td data-label="Actions">
+        <div class="cell-actions">
+          <button class="btn sm" type="button" onclick="editItem('finance','${x.id}')">Edit</button>
+          <button class="btn sm danger icon-only" type="button" aria-label="Delete transaction" onclick="del('finance','${x.id}')">×</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  $('financeEmpty').style.display = filtered.length ? 'none' : 'block';
+}
+
+function renderIdeas() {
+  const q = ($('ideaSearch')?.value || '').toLowerCase().trim();
+  const c = $('ideaCatFilter')?.value || '';
+  const items = data.ideas.filter(x =>
+    (!c || x.category === c) &&
+    (!q || `${x.title} ${x.description || ''}`.toLowerCase().includes(q))
+  );
+  $('ideasList').innerHTML = items.map(x => `
+    <div class="card" style="display:flex;flex-direction:column">
+      <div><span class="tag">${esc(x.category || 'Idea')}</span></div>
+      <h3>${esc(x.title)}</h3>
+      <p class="muted small" style="flex:1;margin:0">${esc(x.description || '')}</p>
+      <div class="card-foot">
+        <button class="btn sm teal" type="button" onclick="promoteIdea('${x.id}')">→ Project</button>
+        <div class="item-actions">
+          <button class="btn sm" type="button" onclick="editItem('ideas','${x.id}')">Edit</button>
+          <button class="btn sm danger icon-only" type="button" aria-label="Delete idea" onclick="del('ideas','${x.id}')">×</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div class="card empty" style="grid-column:1/-1">Capture ideas before they disappear.</div>';
+}
+
+function renderJournal() {
+  const q = ($('journalSearch')?.value || '').toLowerCase().trim();
+  const items = data.journal.slice().reverse().filter(x =>
+    !q || `${x.title} ${x.summary || ''} ${x.decisions || ''} ${x.actions || ''}`.toLowerCase().includes(q)
+  );
+  $('journalList').innerHTML = items.map(x => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <b style="font-size:15.5px">${esc(x.title)}</b>
+        <span class="tag neutral">${esc(x.date || '')}</span>
+      </div>
+      <p class="small" style="margin:8px 0">${esc(x.summary || '')}</p>
+      ${x.decisions ? `<p class="small" style="margin:6px 0"><b>Decisions:</b> <span class="muted">${esc(x.decisions)}</span></p>` : ''}
+      ${x.actions ? `<p class="small" style="margin:6px 0"><b>Actions:</b><br><span class="muted" style="white-space:pre-line">${esc(x.actions)}</span></p>` : ''}
+      <div class="card-foot">
+        <button class="btn sm teal" type="button" onclick="journalToTasks('${x.id}')">Create action tasks</button>
+        <div class="item-actions">
+          <button class="btn sm" type="button" onclick="editItem('journal','${x.id}')">Edit</button>
+          <button class="btn sm danger icon-only" type="button" aria-label="Delete discussion" onclick="del('journal','${x.id}')">×</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div class="card empty">No saved discussions yet.</div>';
+}
+
+function renderReports() {
+  const done = data.tasks.filter(t => t.done).length;
+  const pct = data.tasks.length ? Math.round((done / data.tasks.length) * 100) : 0;
+  $('reportStats').innerHTML =
+    stat('Task completion', `${pct}%`, `${done} / ${data.tasks.length} done`, 'good') +
+    stat('Goals tracked', data.goals.length, `${data.goals.filter(g => g.status === 'Completed').length} completed`) +
+    stat('Prospects', data.crm.length, `${data.crm.filter(c => c.status === 'Won').length} won`) +
+    stat('Weekly reviews', data.reviews.length, 'Recorded check-ins');
+
+  // Category bar chart
+  const catMap = {};
+  data.tasks.forEach(t => { const c = t.category || 'General'; catMap[c] = (catMap[c] || 0) + 1; });
+  const catEntries = Object.entries(catMap).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  const maxCat = Math.max(1, ...catEntries.map(e => e[1]));
+  $('catChart').innerHTML = catEntries.length ? catEntries.map(([k, v]) => `
+    <div class="bar-row"><span class="lbl" title="${esc(k)}">${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v / maxCat * 100)}%"></div></div><span class="val">${v}</span></div>
+  `).join('') : '<div class="empty">No tasks yet.</div>';
+
+  // CRM funnel chart
+  const stageEntries = CRM_STAGES.map(s => [s, data.crm.filter(c => c.status === s).length]).filter(([, v]) => v > 0);
+  const maxSt = Math.max(1, ...stageEntries.map(e => e[1]));
+  $('crmChart').innerHTML = stageEntries.length ? stageEntries.map(([k, v]) => `
+    <div class="bar-row"><span class="lbl" title="${esc(k)}">${esc(k)}</span><div class="bar-track"><div class="bar-fill green" style="width:${Math.round(v / maxSt * 100)}%"></div></div><span class="val">${v}</span></div>
+  `).join('') : '<div class="empty">Add prospects in Client CRM to see your pipeline chart.</div>';
+
+  $('reviews').innerHTML = data.reviews.slice().reverse().map(r => `
+    <div class="item">
+      <div class="grow">
+        <strong>${esc(r.date)} · ${esc(r.next || 'Weekly check-in')}</strong>
+        <div class="muted small" style="margin-top:4px"><b>Wins:</b> ${esc(r.win || '—')}<br><b>Improve:</b> ${esc(r.improve || '—')}</div>
+      </div>
+      <button class="btn sm danger icon-only" type="button" aria-label="Delete review" onclick="deleteReview('${r.id}')">×</button>
+    </div>
+  `).join('') || '<div class="empty">No weekly reviews saved yet.</div>';
+}
+
+// Form Modal (fixes wrong-entity save bug via explicit activeFormType)
+function buildField([name, label, type = 'text', opts = null, full = false, req = false]) {
+  const id = 'f_' + name;
+  let ctrl = '';
+  if (type === 'textarea') {
+    ctrl = `<textarea id="${id}" name="${name}" ${req ? 'required' : ''}></textarea>`;
+  } else if (type === 'select') {
+    ctrl = `<select id="${id}" name="${name}">${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  } else {
+    ctrl = `<input id="${id}" name="${name}" type="${type}" ${type === 'number' ? 'min="0" step="0.01"' : ''} ${req ? 'required' : ''}>`;
+  }
+  return `<div class="field ${full ? 'full' : ''}"><label for="${id}">${esc(label)}${req ? ' *' : ''}</label>${ctrl}</div>`;
+}
+
+function openForm(type, item = null) {
+  if (!SCHEMAS[type]) return;
+  activeFormType = type;
+  editingId = item ? item.id : null;
+  $('formError').classList.remove('show');
+  $('formError').textContent = '';
+  $('modalTitle').textContent = (item ? 'Edit ' : 'Add ') + (TYPE_LABELS[type] || 'Item');
+  const schema = SCHEMAS[type];
+  $('formFields').innerHTML = schema.map(buildField).join('');
+  const form = $('entryForm');
+  schema.forEach(([name]) => {
+    if (item && item[name] != null) form.elements[name].value = item[name];
+    else if (name === 'date' || name === 'due') form.elements[name].value = localDateStr();
+  });
+  $('modal').showModal();
+  const firstInput = form.querySelector('input, textarea, select');
+  if (firstInput) setTimeout(() => firstInput.focus(), 40);
+}
+
+function editItem(type, id) {
+  const item = data[type]?.find(x => x.id === id);
+  if (item) openForm(type, item);
+}
+
+$('entryForm').onsubmit = e => {
+  e.preventDefault();
+  const type = activeFormType;
+  if (!type || !SCHEMAS[type]) return;
+  const schema = SCHEMAS[type];
+  const form = e.target;
+  const obj = {};
+  for (const [name, label, ftype, , , req] of schema) {
+    const val = (form.elements[name]?.value || '').trim();
+    if (req && !val) {
+      $('formError').textContent = `Please fill in "${label}".`;
+      $('formError').classList.add('show');
+      form.elements[name]?.focus();
+      return;
+    }
+    obj[name] = val;
+  }
+  if (type === 'finance') {
+    obj.amount = Number(obj.amount);
+    if (!Number.isFinite(obj.amount) || obj.amount < 0) {
+      $('formError').textContent = 'Please enter a valid non-negative amount.';
+      $('formError').classList.add('show');
+      return;
+    }
+  }
+  if (type === 'crm' && obj.website && !sanitizeUrl(obj.website)) {
+    $('formError').textContent = 'Please enter a valid website URL (e.g. https://example.com).';
+    $('formError').classList.add('show');
+    return;
+  }
+  if (editingId) {
+    const existing = data[type].find(x => x.id === editingId);
+    if (existing) Object.assign(existing, obj);
+    toast(`${TYPE_LABELS[type]} updated.`, 'success');
+  } else {
+    obj.id = uid();
+    if (type === 'tasks') obj.done = false;
+    data[type].push(obj);
+    toast(`${TYPE_LABELS[type]} added.`, 'success');
+  }
+  activeFormType = null;
+  editingId = null;
+  $('modal').close();
+  save();
+};
+
+// Actions
+function toggleTask(id, done) {
+  const t = data.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.done = done;
+  save();
+  if (done) toast('Task completed!', 'success');
+}
+
+function toggleScorecard(key, checked) {
+  data.scorecard[key] = checked;
+  save();
+}
+
+function updateField(type, id, field, val) {
+  const x = data[type]?.find(a => a.id === id);
+  if (!x) return;
+  x[field] = val;
+  save();
+  toast('Status updated.', 'success');
+}
+
+async function del(type, id) {
+  const ok = await askConfirm('Delete record', 'This will permanently remove this item from local storage.', 'Delete', true);
+  if (!ok) return;
+  data[type] = data[type].filter(x => x.id !== id);
+  save();
+  toast('Deleted.', 'info');
+}
+
+async function clearCompletedTasks() {
+  const count = data.tasks.filter(t => t.done).length;
+  if (!count) { toast('No completed tasks to clear.', 'info'); return; }
+  const ok = await askConfirm('Clear completed tasks', `Remove ${count} completed task(s)?`, 'Clear', true);
+  if (!ok) return;
+  data.tasks = data.tasks.filter(t => !t.done);
+  save();
+  toast(`Cleared ${count} completed task(s).`, 'success');
+}
+
+function promoteIdea(id) {
+  const idea = data.ideas.find(i => i.id === id);
+  if (!idea) return;
+  data.projects.push({
+    id: uid(),
+    name: idea.title,
+    type: idea.category === 'Business' ? 'Online business' : 'Personal brand',
+    status: 'Planning',
+    description: idea.description || ''
+  });
+  save();
+  toast(`Created project "${idea.title}".`, 'success');
+}
+
+function journalToTasks(id) {
+  const x = data.journal.find(j => j.id === id);
+  if (!x) return;
+  const lines = (x.actions || '').split('\n').map(s => s.replace(/^[-•*\d.)\s]+/, '').trim()).filter(Boolean);
+  if (!lines.length) { toast('No action items found (one per line).', 'error'); return; }
+  let created = 0;
+  lines.forEach(title => {
+    const dup = data.tasks.some(t => t.title.toLowerCase() === title.toLowerCase() && !t.done);
+    if (!dup) {
+      data.tasks.push({ id: uid(), title, date: localDateStr(), priority: 'Medium', category: 'From Journal', done: false });
+      created++;
+    }
+  });
+  save();
+  toast(created ? `Created ${created} task(s) from discussion.` : 'All action items already exist as open tasks.', created ? 'success' : 'info');
+}
+
+function saveReview() {
+  const win = $('reviewWin').value.trim();
+  const improve = $('reviewImprove').value.trim();
+  const next = $('reviewNext').value.trim();
+  if (!win && !improve && !next) { toast('Please write at least one field before saving.', 'error'); return; }
+  data.reviews.push({ id: uid(), date: localDateStr(), win, improve, next });
+  $('reviewWin').value = $('reviewImprove').value = $('reviewNext').value = '';
+  save();
+  toast('Weekly review saved!', 'success');
+}
+
+async function deleteReview(id) {
+  const ok = await askConfirm('Delete review', 'Remove this weekly review?', 'Delete', true);
+  if (!ok) return;
+  data.reviews = data.reviews.filter(r => r.id !== id);
+  save();
+  toast('Review deleted.', 'info');
+}
+
+function quickAddInline(inputEl, priority = 'Medium') {
+  const title = inputEl.value.trim();
+  if (!title) return;
+  data.tasks.push({ id: uid(), title, date: localDateStr(), priority, category: 'General', done: false });
+  inputEl.value = '';
+  save();
+  toast('Task added for today!', 'success');
+}
+
+function openQuickAdd() {
+  const items = [
+    ['tasks', '✓', 'Task', 'Action item with due date'],
+    ['goals', '◎', 'Goal', '90-day to 5-year target'],
+    ['crm', '♧', 'Prospect', 'Client or lead in pipeline'],
+    ['finance', '৳', 'Transaction', 'Income or expense in BDT'],
+    ['projects', '▦', 'Project', 'Portfolio, agency, or build'],
+    ['learning', '⌘', 'Learning', 'Skill or practice topic'],
+    ['ideas', '✧', 'Idea', 'Business or content concept'],
+    ['journal', '▤', 'Discussion', 'ChatGPT summary & actions']
+  ];
+  $('quickGrid').innerHTML = items.map(([type, ico, title, desc]) =>
+    `<button class="quick-tile" type="button" onclick="quickModal.close();openForm('${type}')"><span class="qt-ico">${ico}</span><span><b>${title}</b><small>${desc}</small></span></button>`
+  ).join('');
+  $('quickModal').showModal();
+}
+
+// Export / Import
+function buildReportText() {
+  const done = data.tasks.filter(x => x.done).length;
+  const open = data.tasks.filter(x => !x.done);
+  const inc = data.finance.filter(x => x.type === 'Income').reduce((s, x) => s + Number(x.amount || 0), 0);
+  const exp = data.finance.filter(x => x.type === 'Expense').reduce((s, x) => s + Number(x.amount || 0), 0);
+  return [
+    'SHAH ALAM OS — PROGRESS REPORT',
+    `Date: ${localDateStr()}`,
+    `Goals: ${data.goals.filter(g => g.status === 'Completed').length} completed / ${data.goals.length} total`,
+    `Tasks: ${done} completed / ${data.tasks.length} total`,
+    `Projects: ${data.projects.length} (${data.projects.filter(p => p.status === 'Active').length} active)`,
+    `Prospects: ${data.crm.length} (${data.crm.filter(c => c.status === 'Won').length} won)`,
+    `Finance: Income ৳${inc.toLocaleString()} | Expenses ৳${exp.toLocaleString()} | Net ৳${(inc - exp).toLocaleString()}`,
+    '',
+    'OPEN TASKS:',
+    ...(open.length ? open.map(x => `- [${x.priority || 'Medium'}] ${x.title} (${x.date || 'No date'})`) : ['- None']),
+    '',
+    'CLIENT PIPELINE:',
+    ...(data.crm.length ? data.crm.map(x => `- ${x.business}: ${x.status}`) : ['- None'])
+  ].join('\n');
+}
+
+function copyReport() {
+  const txt = buildReportText();
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast('Progress report copied!', 'success')).catch(() => toast('Clipboard blocked — use Download .txt instead.', 'error'));
+  } else {
+    downloadReport();
+  }
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadReport() {
+  downloadBlob(buildReportText(), `shah-alam-os-report-${localDateStr()}.txt`, 'text/plain;charset=utf-8');
+  toast('Report downloaded.', 'success');
+}
+
+function exportData() {
+  const payload = { app: 'Shah Alam OS', version: 2, exportedAt: new Date().toISOString(), data };
+  downloadBlob(JSON.stringify(payload, null, 2), `shah-alam-os-backup-${localDateStr()}.json`, 'application/json');
+  toast('Backup downloaded.', 'success');
+}
+
+function exportCSV(type) {
+  const rows = data[type] || [];
+  if (!rows.length) { toast(`No ${type} records to export.`, 'info'); return; }
+  const cols = type === 'crm'
+    ? ['business', 'contact', 'location', 'website', 'method', 'status', 'followup', 'problem']
+    : ['date', 'type', 'category', 'amount', 'note'];
+  const csvEsc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [cols.join(','), ...rows.map(r => cols.map(c => csvEsc(r[c])).join(','))].join('\n');
+  downloadBlob(csv, `shah-alam-os-${type}-${localDateStr()}.csv`, 'text/csv;charset=utf-8');
+  toast(`${type.toUpperCase()} CSV exported.`, 'success');
+}
+
+function restoreDefaultPlan() {
+  addAgreedPlan(true);
+}
+
+async function clearData() {
+  const ok = await askConfirm('Delete all local data', 'Permanently delete all Shah Alam OS data from this browser? Download a backup JSON first if needed.', 'Delete everything', true);
+  if (!ok) return;
+  localStorage.removeItem(KEY);
+  data = emptySeed();
+  save();
+  toast('All local data deleted.', 'info');
+}
+
+// Event Listeners
+$('nav').addEventListener('click', e => {
+  const b = e.target.closest('button[data-page]');
+  if (b) go(b.dataset.page);
+});
+$('bottomNav').addEventListener('click', e => {
+  const b = e.target.closest('button[data-page]');
+  if (b) go(b.dataset.page);
+});
+$('moreNavBtn').onclick = () => setDrawer(true);
+$('menuBtn').onclick = () => setDrawer(true);
+$('drawerClose').onclick = () => setDrawer(false);
+$('backdrop').onclick = () => setDrawer(false);
+$('themeBtn').onclick = toggleTheme;
+$('langBtn').onclick = () => { prefs.lang = prefs.lang === 'en' ? 'bn' : 'en'; savePrefs(); applyLang(); };
+$('quickAddBtn').onclick = openQuickAdd;
+
+$('dashQuickTaskForm').onsubmit = e => { e.preventDefault(); quickAddInline($('dashQuickTaskInput')); };
+$('taskQuickForm').onsubmit = e => { e.preventDefault(); quickAddInline($('taskQuickInput'), $('taskQuickPriority').value); };
+
+['goalFilter', 'goalStatusFilter'].forEach(id => $(id).onchange = renderGoals);
+$('goalSearch').oninput = renderGoals;
+['taskFilter', 'taskCatFilter'].forEach(id => $(id).onchange = renderTasks);
+$('taskSearch').oninput = renderTasks;
+$('projectStatusFilter').onchange = renderProjects;
+$('crmStatusFilter').onchange = renderCRM;
+$('crmSearch').oninput = renderCRM;
+$('learningFilter').onchange = renderLearning;
+$('learningSearch').oninput = renderLearning;
+['financeMonthFilter', 'financeTypeFilter'].forEach(id => $(id).onchange = renderFinance);
+$('ideaCatFilter').onchange = renderIdeas;
+$('ideaSearch').oninput = renderIdeas;
+$('journalSearch').oninput = renderJournal;
+
+$('importFile').onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const incoming = parsed.data || parsed;
+    if (!incoming || typeof incoming !== 'object' || (!Array.isArray(incoming.goals) && !Array.isArray(incoming.tasks))) {
+      throw Error('Invalid backup format');
+    }
+    const ok = await askConfirm('Restore backup', 'This will replace the data currently stored in this browser.', 'Restore', false);
+    if (!ok) return;
+    data = normalizeData(incoming);
+    save();
+    toast('Backup restored successfully!', 'success');
+  } catch (err) {
+    toast('Could not restore backup: ' + err.message, 'error');
+  }
+};
+
+// Backdrop click to close dialogs
+['modal', 'quickModal', 'confirmModal'].forEach(id => {
+  $(id).addEventListener('click', e => {
+    if (e.target === $(id)) {
+      if (id === 'confirmModal') resolveConfirm(false);
+      else $(id).close();
+    }
+  });
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    openQuickAdd();
+  } else if (e.key === 'Escape') {
+    setDrawer(false);
+  }
+});
+
+// Init
+$('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+addAgreedPlan(false);
+applyTheme();
+applyLang();
+const initialHash = location.hash.replace('#', '');
+if (PAGE_NAMES[initialHash]) go(initialHash);
+else render();
 </script>
-</body></html>
+</body>
+</html>
