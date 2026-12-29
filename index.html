@@ -1116,7 +1116,7 @@ dialog::backdrop { background: rgba(7, 17, 26, 0.58); backdrop-filter: blur(2px)
           <h2>Cloud Sync (Supabase) — Chrome, Edge & Android</h2>
           <span class="tag neutral" id="syncBadge">Not configured</span>
         </div>
-        <p class="muted small" style="margin-top:0">Sync all goals, tasks, projects, CRM, finance, ideas, and reviews automatically across browsers and devices. Your keys stay privately in each browser's local storage and are never committed to GitHub.</p>
+        <p class="muted small" style="margin-top:0">Pre-connected to your Supabase project. Open this link on any browser or phone and sign in to sync all goals, tasks, projects, CRM, finance, ideas, and reviews automatically.</p>
 
         <div class="formgrid" style="margin-top:12px">
           <div class="field">
@@ -1124,8 +1124,8 @@ dialog::backdrop { background: rgba(7, 17, 26, 0.58); backdrop-filter: blur(2px)
             <input id="sbUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="off">
           </div>
           <div class="field">
-            <label for="sbKey">Supabase Anon Key</label>
-            <input id="sbKey" type="password" placeholder="eyJhbGciOi..." autocomplete="off">
+            <label for="sbKey">Supabase Publishable / Anon Key</label>
+            <input id="sbKey" type="password" placeholder="sb_publishable_..." autocomplete="off">
           </div>
         </div>
         <div class="actions" style="margin-top:10px">
@@ -1166,20 +1166,36 @@ dialog::backdrop { background: rgba(7, 17, 26, 0.58); backdrop-filter: blur(2px)
 
         <details style="margin-top:14px">
           <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--teal)">One-time Supabase setup (click to expand SQL)</summary>
-          <p class="muted small" style="margin:8px 0 6px">1. Create a free project at <b>supabase.com</b>.<br>2. Open <b>SQL Editor → New query</b>, paste this SQL, and click <b>Run</b>.<br>3. Copy your <b>Project URL</b> and <b>anon public key</b> from <b>Project Settings → API</b> into the fields above.</p>
+          <p class="muted small" style="margin:8px 0 6px">1. Create a free project at <b>supabase.com</b>.<br>2. Open <b>SQL Editor → New query</b>, paste this SQL, and click <b>Run</b>.<br>3. Copy your <b>Project URL</b> and <b>Publishable key</b> into the fields above.</p>
           <pre class="sql-box" id="sbSql">create table if not exists public.personal_os_state (
   user_id uuid primary key references auth.users(id) on delete cascade,
   data jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.personal_os_state to authenticated;
+
 alter table public.personal_os_state enable row level security;
 
-create policy "Users manage own state"
-  on public.personal_os_state
-  for all
-  using (auth.uid() = user_id)
+drop policy if exists "Users manage own state" on public.personal_os_state;
+drop policy if exists "own_select" on public.personal_os_state;
+drop policy if exists "own_insert" on public.personal_os_state;
+drop policy if exists "own_update" on public.personal_os_state;
+drop policy if exists "own_delete" on public.personal_os_state;
+
+create policy "own_select"
+  on public.personal_os_state for select to authenticated
+  using (auth.uid() = user_id);
+create policy "own_insert"
+  on public.personal_os_state for insert to authenticated
   with check (auth.uid() = user_id);
+create policy "own_update"
+  on public.personal_os_state for update to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "own_delete"
+  on public.personal_os_state for delete to authenticated
+  using (auth.uid() = user_id);
 
 alter publication supabase_realtime add table public.personal_os_state;</pre>
           <button class="btn sm" type="button" style="margin-top:8px" onclick="copySql()">Copy SQL</button>
@@ -1479,6 +1495,8 @@ function savePrefs() {
   try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
 }
 
+const DEFAULT_SUPABASE_URL = 'https://ohtingbgbpwqwqjupozn.supabase.co';
+const DEFAULT_SUPABASE_KEY = 'sb_publishable_ufkDLXjhmNL2hqoG0-ZFww_8YbZnoq0';
 const SYNC_KEY = 'shahalam_os_sync_v1';
 let syncMeta = loadSyncMeta();
 let sbClient = null;
@@ -1490,14 +1508,14 @@ function loadSyncMeta() {
   try {
     const x = JSON.parse(localStorage.getItem(SYNC_KEY));
     return {
-      url: x?.url || '',
-      anonKey: x?.anonKey || '',
+      url: x?.url || DEFAULT_SUPABASE_URL,
+      anonKey: x?.anonKey || DEFAULT_SUPABASE_KEY,
       autoSync: x?.autoSync !== false,
       updatedAt: x?.updatedAt || '',
       lastSyncedAt: x?.lastSyncedAt || ''
     };
   } catch {
-    return { url: '', anonKey: '', autoSync: true, updatedAt: '', lastSyncedAt: '' };
+    return { url: DEFAULT_SUPABASE_URL, anonKey: DEFAULT_SUPABASE_KEY, autoSync: true, updatedAt: '', lastSyncedAt: '' };
   }
 }
 function saveSyncMeta() {
