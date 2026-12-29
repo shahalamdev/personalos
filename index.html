@@ -731,7 +731,37 @@ dialog::backdrop { background: rgba(7, 17, 26, 0.58); backdrop-filter: blur(2px)
 @media (max-width: 350px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  display: inline-block;
+  flex: 0 0 auto;
+}
+.sync-dot.synced { background: var(--green); }
+.sync-dot.syncing { background: var(--amber); animation: syncPulse 1s infinite ease-in-out; }
+.sync-dot.error { background: var(--red); }
+@keyframes syncPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.sql-box {
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 10px 0 0;
+  color: var(--ink);
+}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="app">
@@ -770,6 +800,10 @@ dialog::backdrop { background: rgba(7, 17, 26, 0.58); backdrop-filter: blur(2px)
         </div>
       </div>
       <div class="actions">
+        <button class="btn sm sync-pill" id="syncPill" type="button" onclick="go('settings')" title="Cloud sync status">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncPillText">Local</span>
+        </button>
         <button class="btn icon-only" id="themeBtn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
         <button class="btn" id="langBtn" type="button">বাংলা</button>
         <button class="btn primary" id="quickAddBtn" type="button">＋ <span data-i18n="quick_add">Quick add</span><span class="kbd">Ctrl+K</span></button>
@@ -1077,6 +1111,81 @@ dialog::backdrop { background: rgba(7, 17, 26, 0.58); backdrop-filter: blur(2px)
 
     <!-- SETTINGS -->
     <section class="page" id="settings">
+      <div class="card" style="margin-bottom:14px">
+        <div class="section-head">
+          <h2>Cloud Sync (Supabase) — Chrome, Edge & Android</h2>
+          <span class="tag neutral" id="syncBadge">Not configured</span>
+        </div>
+        <p class="muted small" style="margin-top:0">Sync all goals, tasks, projects, CRM, finance, ideas, and reviews automatically across browsers and devices. Your keys stay privately in each browser's local storage and are never committed to GitHub.</p>
+
+        <div class="formgrid" style="margin-top:12px">
+          <div class="field">
+            <label for="sbUrl">Supabase Project URL</label>
+            <input id="sbUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sbKey">Supabase Anon Key</label>
+            <input id="sbKey" type="password" placeholder="eyJhbGciOi..." autocomplete="off">
+          </div>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn primary" type="button" onclick="saveSupabaseConfig()">Save connection</button>
+          <label class="muted small" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="sbAutoSync" checked style="width:16px;height:16px;min-height:0"> Auto-sync changes
+          </label>
+        </div>
+
+        <div id="sbAuthArea" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:none">
+          <div id="sbSignedOut">
+            <div class="formgrid">
+              <div class="field">
+                <label for="sbEmail">Email</label>
+                <input id="sbEmail" type="email" placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="sbPassword">Password</label>
+                <input id="sbPassword" type="password" placeholder="Min 6 characters" autocomplete="current-password">
+              </div>
+            </div>
+            <div class="actions" style="margin-top:10px">
+              <button class="btn primary" type="button" onclick="sbSignIn()">Sign in</button>
+              <button class="btn teal" type="button" onclick="sbSignUp()">Create account</button>
+            </div>
+          </div>
+
+          <div id="sbSignedIn" style="display:none">
+            <div class="notice" id="sbUserInfo" style="margin-bottom:10px"></div>
+            <div class="actions">
+              <button class="btn primary" type="button" onclick="syncNow(true)">Sync now</button>
+              <button class="btn" type="button" onclick="pullFromCloud(true)">Pull from cloud</button>
+              <button class="btn" type="button" onclick="pushToCloud(true)">Push local to cloud</button>
+              <button class="btn danger" type="button" onclick="sbSignOut()">Sign out</button>
+            </div>
+          </div>
+        </div>
+
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--teal)">One-time Supabase setup (click to expand SQL)</summary>
+          <p class="muted small" style="margin:8px 0 6px">1. Create a free project at <b>supabase.com</b>.<br>2. Open <b>SQL Editor → New query</b>, paste this SQL, and click <b>Run</b>.<br>3. Copy your <b>Project URL</b> and <b>anon public key</b> from <b>Project Settings → API</b> into the fields above.</p>
+          <pre class="sql-box" id="sbSql">create table if not exists public.personal_os_state (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.personal_os_state enable row level security;
+
+create policy "Users manage own state"
+  on public.personal_os_state
+  for all
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+alter publication supabase_realtime add table public.personal_os_state;</pre>
+          <button class="btn sm" type="button" style="margin-top:8px" onclick="copySql()">Copy SQL</button>
+        </details>
+      </div>
+
       <div class="two">
         <div class="card">
           <h2>Backup & restore</h2>
@@ -1370,14 +1479,47 @@ function savePrefs() {
   try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
 }
 
-function save() {
+const SYNC_KEY = 'shahalam_os_sync_v1';
+let syncMeta = loadSyncMeta();
+let sbClient = null;
+let sbUser = null;
+let sbChannel = null;
+let pushTimer = null;
+
+function loadSyncMeta() {
+  try {
+    const x = JSON.parse(localStorage.getItem(SYNC_KEY));
+    return {
+      url: x?.url || '',
+      anonKey: x?.anonKey || '',
+      autoSync: x?.autoSync !== false,
+      updatedAt: x?.updatedAt || '',
+      lastSyncedAt: x?.lastSyncedAt || ''
+    };
+  } catch {
+    return { url: '', anonKey: '', autoSync: true, updatedAt: '', lastSyncedAt: '' };
+  }
+}
+function saveSyncMeta() {
+  try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); } catch {}
+}
+
+function save(opts = {}) {
+  const { fromRemote = false, skipTimestamp = false } = opts;
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
+    if (!fromRemote && !skipTimestamp) {
+      syncMeta.updatedAt = new Date().toISOString();
+      saveSyncMeta();
+    }
   } catch (err) {
     toast('Could not save data: browser storage is full or blocked.', 'error');
     return false;
   }
   render();
+  if (!fromRemote && !skipTimestamp && sbClient && sbUser && syncMeta.autoSync) {
+    scheduleCloudPush();
+  }
   return true;
 }
 
@@ -1437,7 +1579,7 @@ function addAgreedPlan(showMsg = false) {
     { planKey: 'j-roadmap', title: 'Five-year direction and 2027 execution plan', date: '2026-12-28', summary: 'Agreed direction: become a highly skilled, well-paid international WordPress/SEO expert; found and lead a digital agency; and own multiple successful online businesses. First priority is personal brand and international clients.', decisions: '2027 is the foundation year. Focus on ShahAlamDev.com, LinkedIn, independent case studies, technical expertise and international client acquisition. Keep the current job while building independent income. Keep monthly dev spend below ৳5,000 (~৳3,500 target).', actions: 'Launch ShahAlamDev.com\nOptimize LinkedIn profile\nCreate 3–5 independent case studies\nPublish 24 LinkedIn posts and 3 educational videos in 90 days\nResearch 50 prospects and send 20+ personalized outreach messages\nAim for 2+ serious sales conversations and first independent client' }
   ]);
   if (added > 0 || showMsg) {
-    save();
+    save({ skipTimestamp: !showMsg });
     if (showMsg) toast(added ? `Restored ${added} default plan item(s).` : 'All default 2027 plan items are already present.', 'success');
   }
 }
@@ -2289,6 +2431,267 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// Supabase Cloud Sync (real-time across Chrome, Edge, Android)
+function setSyncStatus(state, label) {
+  const dot = $('syncDot');
+  const pill = $('syncPillText');
+  const badge = $('syncBadge');
+  dot.className = 'sync-dot' + (state ? ' ' + state : '');
+  pill.textContent = label;
+  badge.textContent = label;
+  badge.className = 'tag ' + (state === 'synced' ? 'green' : state === 'syncing' ? 'amber' : state === 'error' ? 'red' : 'neutral');
+}
+
+function updateSyncUI() {
+  $('sbUrl').value = syncMeta.url || '';
+  $('sbKey').value = syncMeta.anonKey || '';
+  $('sbAutoSync').checked = syncMeta.autoSync !== false;
+  const configured = Boolean(syncMeta.url && syncMeta.anonKey);
+  $('sbAuthArea').style.display = configured ? 'block' : 'none';
+  $('sbSignedOut').style.display = configured && !sbUser ? 'block' : 'none';
+  $('sbSignedIn').style.display = configured && sbUser ? 'block' : 'none';
+  if (sbUser) {
+    const last = syncMeta.lastSyncedAt ? new Date(syncMeta.lastSyncedAt).toLocaleString() : 'Never';
+    $('sbUserInfo').innerHTML = `<b>Signed in as:</b> ${esc(sbUser.email)}<br><span class="muted small">Last synced: ${esc(last)}</span>`;
+  }
+}
+
+function copySql() {
+  const sql = $('sbSql').textContent;
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(sql).then(() => toast('SQL copied to clipboard!', 'success')).catch(() => toast('Select and copy the SQL box manually.', 'error'));
+  } else {
+    toast('Select and copy the SQL box manually.', 'info');
+  }
+}
+
+function saveSupabaseConfig() {
+  const url = $('sbUrl').value.trim().replace(/\/+$/, '');
+  const anonKey = $('sbKey').value.trim();
+  const autoSync = $('sbAutoSync').checked;
+  if (!url || !anonKey) {
+    syncMeta.url = '';
+    syncMeta.anonKey = '';
+    syncMeta.autoSync = autoSync;
+    saveSyncMeta();
+    detachRealtime();
+    sbClient = null;
+    sbUser = null;
+    setSyncStatus('', 'Local');
+    updateSyncUI();
+    toast('Cloud sync disconnected. Running local-only.', 'info');
+    return;
+  }
+  if (!/^https:\/\/.+\.supabase\.co$/i.test(url)) {
+    toast('Enter a valid Supabase URL (https://xxx.supabase.co).', 'error');
+    return;
+  }
+  syncMeta.url = url;
+  syncMeta.anonKey = anonKey;
+  syncMeta.autoSync = autoSync;
+  saveSyncMeta();
+  initSupabase(true);
+}
+
+$('sbAutoSync').onchange = () => {
+  syncMeta.autoSync = $('sbAutoSync').checked;
+  saveSyncMeta();
+  toast(syncMeta.autoSync ? 'Auto-sync enabled.' : 'Auto-sync paused.', 'info');
+};
+
+function detachRealtime() {
+  if (sbClient && sbChannel) {
+    try { sbClient.removeChannel(sbChannel); } catch {}
+    sbChannel = null;
+  }
+}
+
+function attachRealtime() {
+  detachRealtime();
+  if (!sbClient || !sbUser) return;
+  sbChannel = sbClient
+    .channel('personal_os_sync_' + sbUser.id)
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'personal_os_state',
+      filter: 'user_id=eq.' + sbUser.id
+    }, payload => {
+      const row = payload.new;
+      if (!row || !row.data || !row.updated_at) return;
+      if (row.updated_at > (syncMeta.updatedAt || '')) {
+        applyRemoteState(row);
+        toast('Updated from another device.', 'info');
+      }
+    })
+    .subscribe();
+}
+
+function applyRemoteState(row) {
+  data = normalizeData(row.data);
+  syncMeta.updatedAt = row.updated_at;
+  syncMeta.lastSyncedAt = new Date().toISOString();
+  saveSyncMeta();
+  save({ fromRemote: true });
+  setSyncStatus('synced', 'Synced');
+  updateSyncUI();
+}
+
+function scheduleCloudPush() {
+  clearTimeout(pushTimer);
+  setSyncStatus('syncing', 'Syncing…');
+  pushTimer = setTimeout(() => pushToCloud(false), 700);
+}
+
+async function pushToCloud(showMsg = false) {
+  if (!sbClient || !sbUser) return;
+  setSyncStatus('syncing', 'Syncing…');
+  const nowIso = syncMeta.updatedAt || new Date().toISOString();
+  const { error } = await sbClient
+    .from('personal_os_state')
+    .upsert({ user_id: sbUser.id, data, updated_at: nowIso }, { onConflict: 'user_id' });
+  if (error) {
+    setSyncStatus('error', 'Sync error');
+    if (showMsg) toast('Push failed: ' + error.message, 'error');
+    return;
+  }
+  syncMeta.updatedAt = nowIso;
+  syncMeta.lastSyncedAt = new Date().toISOString();
+  saveSyncMeta();
+  setSyncStatus('synced', 'Synced');
+  updateSyncUI();
+  if (showMsg) toast('Pushed local data to cloud!', 'success');
+}
+
+async function pullFromCloud(showMsg = false) {
+  if (!sbClient || !sbUser) return;
+  setSyncStatus('syncing', 'Syncing…');
+  const { data: row, error } = await sbClient
+    .from('personal_os_state')
+    .select('data, updated_at')
+    .eq('user_id', sbUser.id)
+    .maybeSingle();
+  if (error) {
+    setSyncStatus('error', 'Sync error');
+    if (showMsg) toast('Pull failed: ' + error.message, 'error');
+    return;
+  }
+  if (!row) {
+    await pushToCloud(showMsg);
+    return;
+  }
+  applyRemoteState(row);
+  if (showMsg) toast('Pulled latest data from cloud!', 'success');
+}
+
+async function syncNow(showMsg = false) {
+  if (!sbClient || !sbUser) return;
+  setSyncStatus('syncing', 'Syncing…');
+  const { data: row, error } = await sbClient
+    .from('personal_os_state')
+    .select('data, updated_at')
+    .eq('user_id', sbUser.id)
+    .maybeSingle();
+  if (error) {
+    setSyncStatus('error', 'Sync error');
+    if (showMsg) toast('Sync failed: ' + error.message, 'error');
+    return;
+  }
+  if (!row) {
+    await pushToCloud(showMsg);
+    return;
+  }
+  const remoteTime = row.updated_at || '';
+  const localTime = syncMeta.updatedAt || '';
+  if (remoteTime > localTime) {
+    applyRemoteState(row);
+    if (showMsg) toast('Synced: pulled newer cloud data.', 'success');
+  } else if (localTime > remoteTime) {
+    await pushToCloud(showMsg);
+    if (showMsg) toast('Synced: pushed newer local data.', 'success');
+  } else {
+    syncMeta.lastSyncedAt = new Date().toISOString();
+    saveSyncMeta();
+    setSyncStatus('synced', 'Synced');
+    updateSyncUI();
+    if (showMsg) toast('Already up to date!', 'success');
+  }
+}
+
+async function sbSignUp() {
+  if (!sbClient) return;
+  const email = $('sbEmail').value.trim();
+  const password = $('sbPassword').value;
+  if (!email || password.length < 6) {
+    toast('Enter a valid email and password (6+ chars).', 'error');
+    return;
+  }
+  const { data: res, error } = await sbClient.auth.signUp({ email, password });
+  if (error) { toast('Sign up failed: ' + error.message, 'error'); return; }
+  if (res.session?.user) {
+    sbUser = res.session.user;
+    updateSyncUI();
+    attachRealtime();
+    await syncNow(true);
+  } else {
+    toast('Account created! Check your email to confirm, then sign in.', 'success');
+  }
+}
+
+async function sbSignIn() {
+  if (!sbClient) return;
+  const email = $('sbEmail').value.trim();
+  const password = $('sbPassword').value;
+  if (!email || !password) { toast('Enter email and password.', 'error'); return; }
+  const { data: res, error } = await sbClient.auth.signInWithPassword({ email, password });
+  if (error) { toast('Sign in failed: ' + error.message, 'error'); return; }
+  sbUser = res.user;
+  $('sbPassword').value = '';
+  updateSyncUI();
+  attachRealtime();
+  await syncNow(true);
+}
+
+async function sbSignOut() {
+  if (!sbClient) return;
+  detachRealtime();
+  await sbClient.auth.signOut();
+  sbUser = null;
+  setSyncStatus('', 'Sign in');
+  updateSyncUI();
+  toast('Signed out of cloud sync.', 'info');
+}
+
+async function initSupabase(showMsg = false) {
+  updateSyncUI();
+  if (!syncMeta.url || !syncMeta.anonKey) {
+    setSyncStatus('', 'Local');
+    return;
+  }
+  if (!window.supabase?.createClient) {
+    setSyncStatus('error', 'Offline');
+    if (showMsg) toast('Supabase SDK could not load (check internet connection).', 'error');
+    return;
+  }
+  try {
+    detachRealtime();
+    sbClient = window.supabase.createClient(syncMeta.url, syncMeta.anonKey);
+    const { data: { session } } = await sbClient.auth.getSession();
+    sbUser = session?.user || null;
+    updateSyncUI();
+    if (sbUser) {
+      attachRealtime();
+      await syncNow(false);
+    } else {
+      setSyncStatus('', 'Sign in');
+      if (showMsg) toast('Connected! Now sign in or create an account below.', 'success');
+    }
+  } catch (err) {
+    setSyncStatus('error', 'Error');
+    if (showMsg) toast('Connection error: ' + err.message, 'error');
+  }
+}
+
 // Init
 $('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 addAgreedPlan(false);
@@ -2297,6 +2700,7 @@ applyLang();
 const initialHash = location.hash.replace('#', '');
 if (PAGE_NAMES[initialHash]) go(initialHash);
 else render();
+initSupabase(false);
 </script>
 </body>
 </html>
